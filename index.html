@@ -21,10 +21,30 @@
         <a class="brand" href="#top">Yuta Kiami</a>
         <nav class="topnav" aria-label="Sections">
           <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#resume">Resume</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about" data-section="#about">About</a></li>
+            <li class="has-menu">
+              <button class="menu-toggle" type="button" data-section="#work" aria-expanded="false" aria-controls="work-menu">Work</button>
+              <div class="menu" id="work-menu">
+                <p class="menu-head" id="menu-current">Current</p>
+                <ul aria-labelledby="menu-current">
+                  <li><a href="#ssvep">SSVEP BCI piano player</a></li>
+                  <li><a href="#vdj">Spatial V(D)J error modeling</a></li>
+                  <li><a href="#hgt">Epistasis in plasmid HGT</a></li>
+                  <li><a href="#trubalance">TruBalance stand</a></li>
+                </ul>
+                <p class="menu-head" id="menu-past">Past</p>
+                <ul aria-labelledby="menu-past">
+                  <li><a href="#ssvep-compression">SSVEP signal compression</a></li>
+                  <li><a href="#knee-brace">Sensor-integrated knee brace</a></li>
+                  <li><a href="#peptide-vae">Peptide curvature VAE</a></li>
+                  <li><a href="#flagellum">Flagellum image classification</a></li>
+                  <li><a href="#eeg-seizure">EEG seizure detection</a></li>
+                  <li><a href="#tcr">TCR-&beta; linker design</a></li>
+                </ul>
+              </div>
+            </li>
+            <li><a href="#resume" data-section="#resume">Resume</a></li>
+            <li><a href="#contact" data-section="#contact">Contact</a></li>
           </ul>
         </nav>
       </div>
@@ -48,7 +68,7 @@
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="wrap">
           <h2 class="section-title" id="about-title">About</h2>
-          <div class="card about-card">
+          <div class="plate">
             <p>I'm a fourth-year student at UCLA studying Bioengineering and Physics, and most of my work keeps coming back to one question: how can we model and decode signals in noisy biological systems? I've explored it across brain-computer interfaces, horizontal gene transfer, bacterial image classification, and spatial T-cell sequencing, and the part I enjoy most is figuring out where the noise comes from and finding ways to see through it. Going forward, I want to keep growing my signal processing, machine learning, and modeling skills and build biosensing systems, and I'm currently looking for postgrad roles in a lab, at a startup, or full-time in industry. Outside the lab, I play cello, enjoy cooking, tinker with espresso, and spend as much time as I can skiing or outdoors.</p>
           </div>
         </div>
@@ -61,7 +81,7 @@
 
           <h3 class="group-title">Current</h3>
 
-          <article class="card project" id="ssvep">
+          <article class="card project feature" id="ssvep">
             <figure class="figure">
               <div class="frame video-frame">
                 <video width="960" height="720" poster="assets/ssvep-poster.jpg" preload="none" playsinline>
@@ -76,22 +96,17 @@
             </figure>
             <div class="project-body">
               <p class="award">1st place, California Neurotechnology Conference (2026)</p>
-              <h4 class="project-title">SSVEP Brain-Computer Interface Piano Player</h4>
+              <h4 class="project-title">SSVEP brain-computer interface piano player</h4>
               <p class="summary">A brain-computer interface that lets users play piano notes hands-free by gazing at flickering visual stimuli (SSVEP).</p>
               <ul class="bullets">
                 <li>Co-trained a filter-bank TRCA decoder on team-collected EEG, iterating to reach 96% SSVEP classification accuracy.</li>
                 <li>Co-designed the full-stack real-time pipeline: LSL streaming of EEG/EMG, online decoding, and a GUI for playing notes.</li>
                 <li>Independently built a webcam-only alternative (MediaPipe) that cut response time by ~1 s and removed EEG hardware cost.</li>
               </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">BCI</li>
-                <li class="tag">EEG</li>
-                <li class="tag">FBTRCA</li>
-                <li class="tag">MediaPipe</li>
-              </ul>
+              <p class="tools">BCI, EEG, FBTRCA, MediaPipe</p>
               <p class="links">
-                <a href="assets/UCLA%20CruX%20Comp%20Team%20Presentation.pdf" target="_blank" rel="noopener noreferrer">Competition presentation (PDF)</a>
-                <a href="https://github.com/RyanDewey/EEGPiano" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="assets/UCLA%20CruX%20Comp%20Team%20Presentation.pdf" target="_blank" rel="noopener noreferrer">Read the competition slides (PDF)</a>
+                <a href="https://github.com/RyanDewey/EEGPiano" target="_blank" rel="noopener noreferrer">EEGPiano code on GitHub</a>
               </p>
             </div>
           </article>
@@ -99,20 +114,15 @@
           <article class="card project" id="vdj">
             <div class="project-body">
               <p class="award">First-author abstract in Blood; poster at ASH 2026, accepted at AGBT 2027</p>
-              <h4 class="project-title">Probabilistic Error Modeling for Spatial V(D)J Clonotypes</h4>
+              <h4 class="project-title">Probabilistic error modeling for spatial V(D)J clonotypes</h4>
               <p class="summary">A probabilistic weighted distance for matching high-error spatial T-cell receptor reads, reducing false matches by 35% compared to Hamming distance.</p>
               <ul class="bullets">
                 <li>Benchmarked Singular Genomics' G4X spatial TCR-seq (3 cohorts, ~41k reads), modeling position-dependent read error to recover usable data from noisy reads.</li>
                 <li>Built a UPGMA clonotype-calling pipeline, cutting ambiguous assignments by 72% vs. Hamming distance at matched yield.</li>
                 <li>Designed permutation null models detecting increased spatial clone clustering in tumor vs. normal tissue (MWU p=0.020).</li>
               </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">Python</li>
-                <li class="tag">Read-Error Modeling</li>
-                <li class="tag">Clonotype Calling</li>
-                <li class="tag">Spatial Statistics</li>
-              </ul>
-              <p class="links"><a href="https://doi.org/10.1182/blood-2026-5846" target="_blank" rel="noopener noreferrer">ASH abstract in Blood</a><span class="note">Fred Hutch Cancer Center. Manuscript in preparation.</span></p>
+              <p class="tools">Python, read-error modeling, clonotype calling, spatial statistics</p>
+              <p class="links"><a href="https://doi.org/10.1182/blood-2026-5846" target="_blank" rel="noopener noreferrer">Read the ASH abstract in Blood</a><span class="note">Fred Hutch Cancer Center. Manuscript in preparation.</span></p>
             </div>
           </article>
 
@@ -124,168 +134,97 @@
               <figcaption>Genotype and plasmid entropy vs. transfer rate η, for K = 0, 3, 6 and 9.</figcaption>
             </figure>
             <div class="project-body">
-              <h4 class="project-title">Epistasis in Plasmid Horizontal Gene Transfer</h4>
+              <h4 class="project-title">Epistasis in plasmid horizontal gene transfer</h4>
               <p class="summary">Investigating how epistasis, non-additive interactions between plasmids, shapes horizontal gene transfer (HGT) in bacterial populations.</p>
               <ul class="bullets">
                 <li>Modeling fitness landscapes with the NK framework, tuning K from smooth and additive to highly rugged and multipeaked.</li>
                 <li>Simulating birth, death, mutation and plasmid transfer with Gillespie and Monte Carlo methods, using Numba JIT for a 50x speedup.</li>
                 <li>Sweeping ruggedness, transfer rate and population size to test whether plasmid transfer helps populations escape local fitness peaks.</li>
               </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">Python</li>
-                <li class="tag">Numba</li>
-                <li class="tag">Gillespie Algorithm</li>
-                <li class="tag">NK Landscapes</li>
-              </ul>
-              <p class="links"><a href="https://drive.google.com/file/d/14oe5zDKBh0sjNh9wZcanhSWCmlGz4cLV/view" target="_blank" rel="noopener noreferrer">Poster (PDF)</a></p>
+              <p class="tools">Python, Numba, Gillespie algorithm, NK landscapes</p>
+              <p class="links"><a href="https://drive.google.com/file/d/14oe5zDKBh0sjNh9wZcanhSWCmlGz4cLV/view" target="_blank" rel="noopener noreferrer">View the HGT poster (PDF)</a></p>
             </div>
           </article>
 
           <article class="card project" id="trubalance">
             <div class="project-body">
-              <h4 class="project-title">TruBalance Stand</h4>
+              <h4 class="project-title">TruBalance stand</h4>
               <p class="summary">A rigid tablet stand defined by a curve that rests at static equilibrium for any angle at which it is placed.</p>
               <ul class="bullets">
                 <li>Reduced the physical and geometric constraints of the design concept to only two constraint equations.</li>
                 <li>Solved for the constrained parameters numerically in Jupyter, so materials and dimensions are easy to customize.</li>
                 <li>Modeled the design in SolidWorks and am iterating on 3D-printed prototypes.</li>
               </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">Constraint-Driven Design</li>
-                <li class="tag">Jupyter</li>
-                <li class="tag">SolidWorks</li>
-                <li class="tag">3D Printing</li>
-              </ul>
-              <p class="links"><a href="assets/Trubalance%20Documentation.pdf" target="_blank" rel="noopener noreferrer">Documentation (PDF)</a></p>
+              <p class="tools">Constraint-driven design, Jupyter, SolidWorks, 3D printing</p>
+              <p class="links"><a href="assets/Trubalance%20Documentation.pdf" target="_blank" rel="noopener noreferrer">Read the design documentation (PDF)</a></p>
             </div>
           </article>
 
           <h3 class="group-title">Past</h3>
 
-          <article class="card project" id="ssvep-compression">
-            <div class="project-body">
-              <h4 class="project-title">SSVEP Signal Compression</h4>
-              <p class="summary">How far SSVEP EEG can be compressed while staying decodable, for a graduate course (BIOENGR 209).</p>
-              <ul class="bullets">
-                <li>Designed a template-PCA matrix compressing SSVEP EEG 12x with &lt;5-point decoding accuracy loss (91.8% to 87.3%).</li>
-                <li>Outperformed random compressed sensing in all 35 subjects at 16x compression (83.5% vs. 58.6% mean accuracy).</li>
-              </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">SSVEP</li>
-                <li class="tag">PCA</li>
-                <li class="tag">Compressed Sensing</li>
-                <li class="tag">Signal Processing</li>
-              </ul>
-              <p class="links"><a href="https://drive.google.com/file/d/1PK1TBoWIcAtHl-Ry1DI_0NDe1bjZEhy-/view" target="_blank" rel="noopener noreferrer">Report (PDF)</a></p>
-            </div>
-          </article>
+          <ul class="plate past-list">
+            <li class="past" id="ssvep-compression">
+              <div class="past-body">
+                <h4 class="past-title">SSVEP signal compression</h4>
+                <p>How far SSVEP EEG can be compressed while staying decodable, for a graduate course (BIOENGR 209). A template-PCA matrix compressed SSVEP EEG 12x with &lt;5-point decoding accuracy loss (91.8% to 87.3%).</p>
+                <p class="tools">SSVEP, PCA, compressed sensing, signal processing</p>
+                <p class="links"><a href="https://drive.google.com/file/d/1PK1TBoWIcAtHl-Ry1DI_0NDe1bjZEhy-/view" target="_blank" rel="noopener noreferrer">Read the course report (PDF)</a></p>
+              </div>
+            </li>
 
-          <article class="card project" id="knee-brace">
-            <div class="project-body">
-              <h4 class="project-title">Sensor-Integrated Assistive Knee Brace</h4>
-              <p class="summary">Classifying knee-brace exercise form from sensor data, with the Biomedical Engineering Society design team.</p>
-              <ul class="bullets">
-                <li>Classified knee-brace exercise form with an MLP head on NormWear foundation-model embeddings (0.714 AUROC).</li>
-              </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">MLP</li>
-                <li class="tag">NormWear</li>
-                <li class="tag">Foundation Models</li>
-                <li class="tag">Wearable Sensors</li>
-              </ul>
-              <p class="links"><a href="https://docs.google.com/presentation/d/1EMA2aZTTubBOcs6gnnn3CDi7clCpgQOrrcX-HuNCAXw/edit" target="_blank" rel="noopener noreferrer">Overview (slides)</a></p>
-            </div>
-          </article>
+            <li class="past" id="knee-brace">
+              <div class="past-body">
+                <h4 class="past-title">Sensor-integrated assistive knee brace</h4>
+                <p>Classified knee-brace exercise form with an MLP head on NormWear foundation-model embeddings (0.714 AUROC), with the Biomedical Engineering Society design team.</p>
+                <p class="tools">MLP, NormWear, foundation models, wearable sensors</p>
+                <p class="links"><a href="https://docs.google.com/presentation/d/1EMA2aZTTubBOcs6gnnn3CDi7clCpgQOrrcX-HuNCAXw/edit" target="_blank" rel="noopener noreferrer">View the design-team slides</a></p>
+              </div>
+            </li>
 
-          <article class="card project" id="peptide-vae">
-            <figure class="figure">
-              <a class="frame" href="assets/Zoopeptides.png" target="_blank" rel="noopener noreferrer" aria-label="Open the peptide curvature heatmaps at full size">
+            <li class="past" id="peptide-vae">
+              <a class="frame thumb" href="assets/Zoopeptides.png" target="_blank" rel="noopener noreferrer" aria-label="Open the peptide curvature heatmaps at full size">
                 <img src="assets/Zoopeptides.png" width="800" height="1150" alt="Seven heatmaps titled The Zoo, one per peptide from LL37 to mouse, showing curvature scores by window length and starting position." loading="lazy">
               </a>
-              <figcaption>Sliding-window curvature analysis of seven peptides, by window length and starting position.</figcaption>
-            </figure>
-            <div class="project-body">
-              <h4 class="project-title">Peptide Curvature VAE Pipeline</h4>
-              <p class="summary">A pipeline that windows protein sequences and scores antimicrobial-peptide potential, giving position-resolved membrane curvature profiles.</p>
-              <ul class="bullets">
-                <li>Spliced peptide sequences into overlapping segments of varying lengths for sub-sequence analysis.</li>
-                <li>Integrated a pretrained Variational Autoencoder (VAE), scoring negative or positive Gaussian curvature affinity with a K-Nearest Neighbors classifier in its latent space.</li>
-                <li>Applied the pipeline to score viral peptides' antimicrobial potential to estimate inflammatory risk, automated end-to-end in Julia and Bash.</li>
-              </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">VAE</li>
-                <li class="tag">KNN</li>
-                <li class="tag">Julia</li>
-                <li class="tag">Bioinformatics</li>
-              </ul>
-            </div>
-          </article>
+              <div class="past-body">
+                <h4 class="past-title">Peptide curvature VAE pipeline</h4>
+                <p>A pipeline that windows protein sequences and scores antimicrobial-peptide potential, giving position-resolved membrane curvature profiles. A pretrained VAE with a KNN classifier in its latent space scores curvature affinity; applied to viral peptides to estimate inflammatory risk.</p>
+                <p class="tools">VAE, KNN, Julia, bioinformatics</p>
+              </div>
+            </li>
 
-          <article class="card project" id="flagellum">
-            <figure class="figure">
-              <a class="frame" href="assets/mosaic.png" target="_blank" rel="noopener noreferrer" aria-label="Open the bacterial image mosaic at full size">
+            <li class="past" id="flagellum">
+              <a class="frame thumb" href="assets/mosaic.png" target="_blank" rel="noopener noreferrer" aria-label="Open the bacterial image mosaic at full size">
                 <img src="assets/mosaic.png" width="1360" height="1092" alt="A grid of small grayscale bacterial microscopy crops separated by colored lines." loading="lazy">
               </a>
-              <figcaption>A sample of bacterial images from the classification dataset.</figcaption>
-            </figure>
-            <div class="project-body">
-              <h4 class="project-title">Flagellum Image Classification</h4>
-              <p class="summary">A Flux.jl CNN pipeline that classifies 10,000+ bacterial images for flagellum activity-state determination.</p>
-              <ul class="bullets">
-                <li>Improved accuracy from 38% to 64% through preprocessing, CNN architecture tuning, and hyperparameter sweeps.</li>
-                <li>Built an image-labeling application enabling 600+ annotations/hour for training-data generation.</li>
-              </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">CNN</li>
-                <li class="tag">Flux.jl</li>
-                <li class="tag">Julia</li>
-                <li class="tag">Image Processing</li>
-              </ul>
-              <p class="links"><a href="https://docs.google.com/document/d/13vsr4qqfssgb__cK9wCW5V8eifpOgNCt_pPe3TjgNVQ/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Documentation</a></p>
-            </div>
-          </article>
+              <div class="past-body">
+                <h4 class="past-title">Flagellum image classification</h4>
+                <p>A Flux.jl CNN pipeline that classifies 10,000+ bacterial images for flagellum activity-state determination. Accuracy rose from 38% to 64% through preprocessing, architecture tuning, and hyperparameter sweeps.</p>
+                <p class="tools">CNN, Flux.jl, Julia, image processing</p>
+                <p class="links"><a href="https://docs.google.com/document/d/13vsr4qqfssgb__cK9wCW5V8eifpOgNCt_pPe3TjgNVQ/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Read the lab documentation (Google Doc)</a></p>
+              </div>
+            </li>
 
-          <article class="card project" id="eeg-seizure">
-            <div class="project-body">
-              <h4 class="project-title">EEG Seizure Detection</h4>
-              <p class="summary">Automatic seizure detection on the Bonn EEG dataset, reaching 96% accuracy (F1 0.90), for BE 175.</p>
-              <ul class="bullets">
-                <li>Reimplemented Himalyan &amp; Gupta's (2024) DWT + SVM seizure-detection pipeline on the Bonn EEG dataset.</li>
-                <li>Replaced wavelet features with PCA on raw signals, matching or exceeding our DWT baseline (96% accuracy, F1 0.90).</li>
-              </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">SVM</li>
-                <li class="tag">DWT</li>
-                <li class="tag">PCA</li>
-                <li class="tag">SciPy</li>
-              </ul>
-              <p class="links"><a href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Documentation (PDF)</a></p>
-            </div>
-          </article>
+            <li class="past" id="eeg-seizure">
+              <div class="past-body">
+                <h4 class="past-title">EEG seizure detection</h4>
+                <p>Automatic seizure detection on the Bonn EEG dataset for BE 175. Reimplemented Himalyan &amp; Gupta's (2024) DWT + SVM pipeline, then replaced wavelet features with PCA on raw signals, matching or exceeding the DWT baseline (96% accuracy, F1 0.90).</p>
+                <p class="tools">SVM, DWT, PCA, SciPy</p>
+                <p class="links"><a href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Read the course write-up (PDF)</a></p>
+              </div>
+            </li>
 
-          <article class="card project" id="tcr">
-            <figure class="figure">
-              <a class="frame" href="assets/pymol.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the protein alignment at full size">
+            <li class="past" id="tcr">
+              <a class="frame thumb" href="assets/pymol.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the protein alignment at full size">
                 <img src="assets/pymol.jpeg" width="916" height="1000" alt="Two overlaid protein ribbon structures, one blue and one salmon, on a black background." loading="lazy">
               </a>
-              <figcaption>PyMOL alignment of two protein structures.</figcaption>
-            </figure>
-            <div class="project-body">
-              <h4 class="project-title">TCR-&beta; Linker Design Pipeline</h4>
-              <p class="summary">A Rosetta pipeline that generated 1,300+ TCR-stabilizing linkers, filtered to ~10 via orthogonal AlphaFold/RoseTTAFold checks.</p>
-              <ul class="bullets">
-                <li>Evaluated linker designs with AlphaFold, RoseTTAFold, ESMFold and OmegaFold.</li>
-                <li>Applied the pipeline to deliver stabilized TCR-&beta; scaffolds to a startup for use as attachment points in a drug-delivery system.</li>
-              </ul>
-              <ul class="tags" aria-label="Skills">
-                <li class="tag">Rosetta</li>
-                <li class="tag">AlphaFold</li>
-                <li class="tag">RoseTTAFold</li>
-                <li class="tag">Python</li>
-              </ul>
-              <p class="links"><a href="https://github.com/yut-mk/TCRDesign/" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-            </div>
-          </article>
+              <div class="past-body">
+                <h4 class="past-title">TCR-&beta; linker design pipeline</h4>
+                <p>A Rosetta pipeline that generated 1,300+ TCR-stabilizing linkers, filtered to ~10 via orthogonal AlphaFold/RoseTTAFold checks. The stabilized TCR-&beta; scaffolds went to a startup as attachment points in a drug-delivery system.</p>
+                <p class="tools">Rosetta, AlphaFold, RoseTTAFold, Python</p>
+                <p class="links"><a href="https://github.com/yut-mk/TCRDesign/" target="_blank" rel="noopener noreferrer">TCRDesign code on GitHub</a></p>
+              </div>
+            </li>
+          </ul>
 
         </div>
       </section>
@@ -297,133 +236,59 @@
 
           <div class="resume-group" id="education">
             <h3 class="group-title">Education</h3>
-            <div class="card entry">
-              <div class="entry-head">
-                <span class="entry-org">University of California, Los Angeles</span>
-                <span class="entry-meta">June 2027</span>
+            <div class="plate">
+              <div class="entry">
+                <div class="entry-head">
+                  <span class="entry-org">University of California, Los Angeles</span>
+                  <span class="entry-meta">June 2027</span>
+                </div>
+                <div class="entry-role-row">
+                  <span class="entry-role">Bioengineering B.S. &amp; Physics B.A.</span>
+                  <span class="entry-meta">GPA: 3.94 / 4.00</span>
+                </div>
+                <dl class="facts">
+                  <dt>Coursework</dt>
+                  <dd>Signal and Image Processing for Biomedicine (graduate), Statistical Physics of Living Systems (graduate), Machine Learning and Data-Driven Modeling in Bioengineering, Probability and Statistics (ECE)</dd>
+                  <dt>Capstone</dt>
+                  <dd>Benchmarking generative perturbation models' generalization against linear baselines across increasingly strict splits.</dd>
+                </dl>
               </div>
-              <div class="entry-role-row">
-                <span class="entry-role">Bioengineering B.S. &amp; Physics B.A.</span>
-                <span class="entry-meta">GPA: 3.94 / 4.00</span>
-              </div>
-              <dl class="facts">
-                <dt>Coursework</dt>
-                <dd>Signal and Image Processing for Biomedicine (graduate), Statistical Physics of Living Systems (graduate), Machine Learning and Data-Driven Modeling in Bioengineering, Probability and Statistics (ECE)</dd>
-                <dt>Capstone</dt>
-                <dd>Benchmarking generative perturbation models' generalization against linear baselines across increasingly strict splits.</dd>
-              </dl>
             </div>
           </div>
 
           <div class="resume-group" id="technical-skills">
-            <h3 class="group-title">Technical Skills</h3>
-            <div class="card">
-              <div class="skills-group">
-                <span class="skills-label">Languages</span>
-                <ul class="tags">
-                  <li class="tag">Python</li>
-                  <li class="tag">C++</li>
-                  <li class="tag">Julia</li>
-                  <li class="tag">MATLAB</li>
-                  <li class="tag">Bash</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <span class="skills-label">Libraries</span>
-                <ul class="tags">
-                  <li class="tag">NumPy</li>
-                  <li class="tag">pandas</li>
-                  <li class="tag">scikit-learn</li>
-                  <li class="tag">PyTorch</li>
-                  <li class="tag">Numba</li>
-                  <li class="tag">SciPy</li>
-                  <li class="tag">Matplotlib</li>
-                  <li class="tag">Jupyter</li>
-                  <li class="tag">PyLSL</li>
-                  <li class="tag">Flux.jl</li>
-                  <li class="tag">Pluto</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <span class="skills-label">Machine Learning</span>
-                <ul class="tags">
-                  <li class="tag">CNNs</li>
-                  <li class="tag">DNNs</li>
-                  <li class="tag">VAE</li>
-                  <li class="tag">MLP</li>
-                  <li class="tag">SVM</li>
-                  <li class="tag">PCA</li>
-                  <li class="tag">KNN</li>
-                  <li class="tag">FBTRCA</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <span class="skills-label">Signals &amp; Vision</span>
-                <ul class="tags">
-                  <li class="tag">Signal Processing</li>
-                  <li class="tag">FFT</li>
-                  <li class="tag">DWT</li>
-                  <li class="tag">Filter Banks</li>
-                  <li class="tag">Bandpass Filtering</li>
-                  <li class="tag">Epoch Segmentation</li>
-                  <li class="tag">Computer Vision (MediaPipe)</li>
-                  <li class="tag">LSL</li>
-                  <li class="tag">Lab Recorder</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <span class="skills-label">Statistics &amp; Simulation</span>
-                <ul class="tags">
-                  <li class="tag">Spatial Statistics</li>
-                  <li class="tag">Stochastic Modeling</li>
-                  <li class="tag">Experimental Design</li>
-                  <li class="tag">Monte Carlo</li>
-                  <li class="tag">Gillespie Algorithm</li>
-                  <li class="tag">NK Landscapes</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <span class="skills-label">Genomics &amp; Protein Design</span>
-                <ul class="tags">
-                  <li class="tag">TCR/BCR Clonotype Calling</li>
-                  <li class="tag">Read-Error Modeling</li>
-                  <li class="tag">AlphaFold</li>
-                  <li class="tag">Rosetta</li>
-                  <li class="tag">RoseTTAFold</li>
-                  <li class="tag">ESMFold</li>
-                  <li class="tag">OmegaFold</li>
-                  <li class="tag">PyMOL</li>
-                </ul>
-              </div>
-              <div class="skills-group">
-                <span class="skills-label">Tools &amp; Fabrication</span>
-                <ul class="tags">
-                  <li class="tag">Git</li>
-                  <li class="tag">Linux</li>
-                  <li class="tag">HPC</li>
-                  <li class="tag">SolidWorks</li>
-                  <li class="tag">3D Printing</li>
-                  <li class="tag">PDMS Fabrication</li>
-                  <li class="tag">Laser Microfabrication</li>
-                </ul>
-              </div>
-            </div>
+            <h3 class="group-title">Technical skills</h3>
+            <dl class="plate facts skills">
+              <dt>Languages</dt>
+              <dd>Python, C++, Julia, MATLAB, Bash</dd>
+              <dt>Libraries</dt>
+              <dd>NumPy, pandas, scikit-learn, PyTorch, Numba, SciPy, Matplotlib, Jupyter, PyLSL, Flux.jl, Pluto</dd>
+              <dt>Machine learning</dt>
+              <dd>CNNs, DNNs, VAE, MLP, SVM, PCA, KNN, FBTRCA</dd>
+              <dt>Signals and vision</dt>
+              <dd>Signal processing, FFT, DWT, filter banks, bandpass filtering, epoch segmentation, computer vision (MediaPipe), LSL, Lab Recorder</dd>
+              <dt>Statistics and simulation</dt>
+              <dd>Spatial statistics, stochastic modeling, experimental design, Monte Carlo, Gillespie algorithm, NK landscapes</dd>
+              <dt>Genomics and protein design</dt>
+              <dd>TCR/BCR clonotype calling, read-error modeling, AlphaFold, Rosetta, RoseTTAFold, ESMFold, OmegaFold, PyMOL</dd>
+              <dt>Tools and fabrication</dt>
+              <dd>Git, Linux, HPC, SolidWorks, 3D printing, PDMS fabrication, laser microfabrication</dd>
+            </dl>
           </div>
 
           <div class="resume-group" id="publications">
-            <h3 class="group-title">Publications &amp; Presentations</h3>
-            <div class="card">
-              <ul class="pubs">
-                <li><strong>Kiami Y</strong>, et al. Probabilistic Error Modeling for In Situ Spatial V(D)J Clonotype Reconstruction in FFPE Tissues. <em>Advances in Genome Biology and Technology (AGBT) General Meeting</em>, Mar 2027. Poster (accepted).</li>
-                <li><strong>Kiami Y</strong>, et al. Clonotypic Analysis of Spatially Resolved TCRB and IGH Sequences in Graft-vs.-Host Disease. <em>Blood</em>. 2026;148(Suppl 1):5846. Poster, ASH Annual Meeting, Dec 2026. <a href="https://doi.org/10.1182/blood-2026-5846" target="_blank" rel="noopener noreferrer">doi:10.1182/blood-2026-5846</a></li>
-              </ul>
-            </div>
+            <h3 class="group-title">Publications and presentations</h3>
+            <ul class="plate pubs">
+              <li><strong>Kiami Y</strong>, et al. Probabilistic Error Modeling for In Situ Spatial V(D)J Clonotype Reconstruction in FFPE Tissues. <em>Advances in Genome Biology and Technology (AGBT) General Meeting</em>, Mar 2027. Poster (accepted).</li>
+              <li><strong>Kiami Y</strong>, et al. Clonotypic Analysis of Spatially Resolved TCRB and IGH Sequences in Graft-vs.-Host Disease. <em>Blood</em>. 2026;148(Suppl 1):5846. Poster, ASH Annual Meeting, Dec 2026. <a href="https://doi.org/10.1182/blood-2026-5846" target="_blank" rel="noopener noreferrer">doi:10.1182/blood-2026-5846</a></li>
+            </ul>
           </div>
 
           <div class="resume-group" id="research-experience">
-            <h3 class="group-title">Research Experience</h3>
+            <h3 class="group-title">Research experience</h3>
+            <div class="plate">
 
-            <div class="card entry" id="fred-hutch">
+            <div class="entry" id="fred-hutch">
               <div class="entry-head">
                 <span class="entry-org">Fred Hutch Cancer Center</span>
                 <span class="entry-meta">Seattle, WA</span>
@@ -450,11 +315,11 @@
                   <li>Built a Rosetta pipeline generating 1,300+ TCR-stabilizing linkers, filtered to ~10 via orthogonal AlphaFold/RoseTTAFold.</li>
                   <li>Applied the pipeline to deliver stabilized TCR-&beta; scaffolds to a startup for use as attachment points in a drug-delivery system.</li>
                 </ul>
-                <p class="links entry-links"><a href="https://github.com/yut-mk/TCRDesign/" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+                <p class="links entry-links"><a href="https://github.com/yut-mk/TCRDesign/" target="_blank" rel="noopener noreferrer">TCRDesign code on GitHub</a></p>
               </div>
             </div>
 
-            <div class="card entry" id="wong-lab">
+            <div class="entry" id="wong-lab">
               <div class="entry-head">
                 <span class="entry-org">Gerard Wong Laboratory</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -469,10 +334,10 @@
                 <li>Built an image-labeling application enabling 600+ annotations/hour for training-data generation.</li>
                 <li>Integrated a pretrained VAE into a pipeline that windows protein sequences and scores antimicrobial-peptide potential, applied to viral peptides to estimate inflammatory risk.</li>
               </ul>
-              <p class="links entry-links"><a href="https://docs.google.com/document/d/13vsr4qqfssgb__cK9wCW5V8eifpOgNCt_pPe3TjgNVQ/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Documentation</a></p>
+              <p class="links entry-links"><a href="https://docs.google.com/document/d/13vsr4qqfssgb__cK9wCW5V8eifpOgNCt_pPe3TjgNVQ/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Read the lab documentation (Google Doc)</a></p>
             </div>
 
-            <div class="card entry" id="wang-lab">
+            <div class="entry" id="wang-lab">
               <div class="entry-head">
                 <span class="entry-org">Shenshen Wang Theoretical Research Group</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -487,10 +352,10 @@
                 <li>Complemented stochastic simulations with analytical derivations to cross-validate results and identify closed-form regimes.</li>
                 <li>Translated findings into visualizations and presentations, collaborating with wet-lab researchers to test predictions.</li>
               </ul>
-              <p class="links entry-links"><a href="https://drive.google.com/file/d/14oe5zDKBh0sjNh9wZcanhSWCmlGz4cLV/view" target="_blank" rel="noopener noreferrer">Poster (PDF)</a></p>
+              <p class="links entry-links"><a href="https://drive.google.com/file/d/14oe5zDKBh0sjNh9wZcanhSWCmlGz4cLV/view" target="_blank" rel="noopener noreferrer">View the HGT poster (PDF)</a></p>
             </div>
 
-            <div class="card entry" id="optofluidics">
+            <div class="entry" id="optofluidics">
               <div class="entry-head">
                 <span class="entry-org">UCLA Optofluidics Systems Laboratory</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -505,12 +370,15 @@
                 <li>Applied a complex fabrication process, including degassing, thermal bonding, and laser manufacturing.</li>
               </ul>
             </div>
+
+            </div>
           </div>
 
           <div class="resume-group" id="leadership">
-            <h3 class="group-title">Projects &amp; Leadership</h3>
+            <h3 class="group-title">Projects and leadership</h3>
+            <div class="plate">
 
-            <div class="card entry" id="bioengr-209">
+            <div class="entry" id="bioengr-209">
               <div class="entry-head">
                 <span class="entry-org">BIOENGR 209 Final Project Team</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -523,10 +391,10 @@
                 <li>Designed a template-PCA matrix compressing SSVEP EEG 12x with &lt;5-point decoding accuracy loss (91.8% to 87.3%).</li>
                 <li>Outperformed random compressed sensing in all 35 subjects at 16x compression (83.5% vs. 58.6% mean accuracy).</li>
               </ul>
-              <p class="links entry-links"><a href="https://drive.google.com/file/d/1PK1TBoWIcAtHl-Ry1DI_0NDe1bjZEhy-/view" target="_blank" rel="noopener noreferrer">Report (PDF)</a></p>
+              <p class="links entry-links"><a href="https://drive.google.com/file/d/1PK1TBoWIcAtHl-Ry1DI_0NDe1bjZEhy-/view" target="_blank" rel="noopener noreferrer">Read the course report (PDF)</a></p>
             </div>
 
-            <div class="card entry" id="crux">
+            <div class="entry" id="crux">
               <div class="entry-head">
                 <span class="entry-org">CruX UCLA</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -553,7 +421,7 @@
               </div>
             </div>
 
-            <div class="card entry" id="crux-competition">
+            <div class="entry" id="crux-competition">
               <div class="entry-head">
                 <span class="entry-org">CruX Competition Team</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -567,10 +435,10 @@
                 <li>Co-designed the full-stack real-time pipeline: LSL streaming of EEG/EMG, online decoding, and a GUI for playing notes.</li>
                 <li>Independently built a webcam-only alternative (MediaPipe) that cut response time by ~1 s and removed EEG hardware cost.</li>
               </ul>
-              <p class="links entry-links"><a href="https://github.com/RyanDewey/EEGPiano" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+              <p class="links entry-links"><a href="https://github.com/RyanDewey/EEGPiano" target="_blank" rel="noopener noreferrer">EEGPiano code on GitHub</a></p>
             </div>
 
-            <div class="card entry" id="bmes">
+            <div class="entry" id="bmes">
               <div class="entry-head">
                 <span class="entry-org">Biomedical Engineering Society</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -582,10 +450,10 @@
               <ul class="bullets">
                 <li>Classified knee-brace exercise form with an MLP head on NormWear foundation-model embeddings (0.714 AUROC).</li>
               </ul>
-              <p class="links entry-links"><a href="https://docs.google.com/presentation/d/1EMA2aZTTubBOcs6gnnn3CDi7clCpgQOrrcX-HuNCAXw/edit" target="_blank" rel="noopener noreferrer">Overview (slides)</a></p>
+              <p class="links entry-links"><a href="https://docs.google.com/presentation/d/1EMA2aZTTubBOcs6gnnn3CDi7clCpgQOrrcX-HuNCAXw/edit" target="_blank" rel="noopener noreferrer">View the design-team slides</a></p>
             </div>
 
-            <div class="card entry" id="be-175">
+            <div class="entry" id="be-175">
               <div class="entry-head">
                 <span class="entry-org">BE 175 Final Project Team</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -597,10 +465,10 @@
               <ul class="bullets">
                 <li>Reimplemented Himalyan &amp; Gupta's (2024) DWT + SVM seizure-detection pipeline on the Bonn EEG dataset, then replaced wavelet features with PCA on raw signals, matching or exceeding our DWT baseline (96% accuracy, F1 0.90).</li>
               </ul>
-              <p class="links entry-links"><a href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Documentation (PDF)</a></p>
+              <p class="links entry-links"><a href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Read the course write-up (PDF)</a></p>
             </div>
 
-            <div class="card entry" id="samueli">
+            <div class="entry" id="samueli">
               <div class="entry-head">
                 <span class="entry-org">Samueli School of Engineering</span>
                 <span class="entry-meta">Los Angeles, CA</span>
@@ -614,6 +482,8 @@
                 <li>Support admissions and recruiting events as a representative of the engineering student body.</li>
               </ul>
             </div>
+
+            </div>
           </div>
         </div>
       </section>
@@ -622,12 +492,12 @@
       <section class="section site-end" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
           <h2 class="section-title" id="contact-title">Contact</h2>
-          <div class="card">
-            <ul class="contact-list">
-              <li><span class="contact-label">Email</span><a href="mailto:ymkiami@g.ucla.edu">ymkiami@g.ucla.edu</a></li>
-              <li><span class="contact-label">GitHub</span><a href="https://github.com/yut-mk" target="_blank" rel="noopener noreferrer">github.com/yut-mk</a></li>
-            </ul>
-          </div>
+          <dl class="plate facts contact">
+            <dt>Email</dt>
+            <dd><a href="mailto:ymkiami@g.ucla.edu">ymkiami@g.ucla.edu</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/yut-mk" target="_blank" rel="noopener noreferrer">github.com/yut-mk</a></dd>
+          </dl>
         </div>
       </section>
 
@@ -638,8 +508,8 @@
       // The active section is the last one whose top has passed a line just
       // under the bar, measured live with getBoundingClientRect (so it is right
       // for any element, including ones reached by an anchor jump).
-      const navLinks = [...document.querySelectorAll('.topnav a')];
-      const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+      const navLinks = [...document.querySelectorAll('.topnav [data-section]')];
+      const navSections = navLinks.map(a => document.querySelector(a.dataset.section));
       const topbar = document.querySelector('.topbar');
 
       function updateActiveNav() {
@@ -662,6 +532,27 @@
       window.addEventListener('resize', updateActiveNav);
       window.addEventListener('hashchange', updateActiveNav);
       updateActiveNav();
+
+      // --- Work menu: opens on click or tap (and on hover where there is a
+      // mouse, via CSS); closes on Escape, an outside click, or picking a project
+      const menuBtn = document.querySelector('.menu-toggle');
+      const menu = document.getElementById('work-menu');
+      const menuItem = menuBtn.parentElement;
+      function setMenu(open) {
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuItem.classList.toggle('open', open);
+      }
+      menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => {
+        if (e.target.closest('a')) { setMenu(false); menuItem.classList.add('suppress'); }
+      });
+      // after a pick, keep the hover menu shut until the pointer leaves
+      menuItem.addEventListener('pointerleave', () => menuItem.classList.remove('suppress'));
+      document.addEventListener('click', e => { if (!menuItem.contains(e.target)) setMenu(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menuItem.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+      });
+      menuItem.addEventListener('focusout', e => { if (!menuItem.contains(e.relatedTarget)) setMenu(false); });
 
       // --- Demo video: poster plus a play button; native controls once playing ---
       document.querySelectorAll('.video-frame').forEach(frame => {
@@ -1011,6 +902,17 @@
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let gbEngine = null, gbDpr = 1, gbColors = null, gbRaf = 0, gbLast = null, gbAcc = 0, gbWidth = 0;
 
+      // Parallax: the board scrolls at a fraction of the page's speed, so it
+      // drifts behind the content. Off (1:1) for reduced motion.
+      // Board coordinate b is on screen at b - GB_PAR * scrollY; at the top of
+      // the page board and page coordinates agree.
+      const GB_PAR_RATE = 0.9;
+      let GB_PAR = 1, gbParVH = 0;
+      // Page height -> the board length that lands the bins at the bottom of
+      // the viewport when the page is scrolled all the way down
+      const gbToBoard = D => gbParVH + GB_PAR * (D - gbParVH);
+      const gbToPage = B => gbParVH + (B - gbParVH) / GB_PAR;
+
       function gbReadColors() {
         const cs = getComputedStyle(document.documentElement);
         const v = (name, fb) => (cs.getPropertyValue(name).trim() || fb);
@@ -1028,8 +930,9 @@
           W: document.documentElement.clientWidth,
           slotTop: r.top + window.scrollY,
           slotH: r.height,
-          naturalH: document.documentElement.scrollHeight,
+          pageH: document.documentElement.scrollHeight,
         };
+        m.naturalH = gbToBoard(m.pageH);
         m.mobile = m.W <= 768;
         bgCanvas.style.display = '';
         return m;
@@ -1037,12 +940,14 @@
 
       function gbBuild() {
         const slot = document.querySelector('.hero-board');
+        GB_PAR = reduceMotion.matches ? 1 : GB_PAR_RATE;
+        gbParVH = window.innerHeight;
         let m = gbMeasure();
         // Would the board fit starting in the hero? Work it out on paper first,
         // so the layout only changes when the answer flips (toggling the slot
         // on every rebuild would jolt the page under the reader).
         const slotFull = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hero-board-h')) || 0;
-        const asIfOpen = { ...m, slotH: slotFull, naturalH: m.naturalH + slotFull - m.slotH };
+        const asIfOpen = { ...m, slotH: slotFull, naturalH: gbToBoard(m.pageH + slotFull - m.slotH) };
         const open = slotFull > 0 && gbMakeGeom(asIfOpen, GB).fromHero;
         if (open === slot.classList.contains('collapsed')) {
           // The bell can't span this page at this width: the board sits above
@@ -1052,7 +957,8 @@
         }
         const G = gbMakeGeom(m, GB);
         gbWidth = m.W;
-        document.body.style.paddingBottom = Math.max(0, G.H - m.naturalH) + 'px';
+        // Extend the page if the bins need more room than the content gives
+        document.body.style.paddingBottom = Math.max(0, Math.ceil(gbToPage(G.H) - m.pageH)) + 'px';
 
         gbColors = gbReadColors();
         gbEngine = gbCreateEngine(G, GB);
@@ -1079,7 +985,7 @@
 
       function gbRender(alpha) {
         if (!gbEngine) return;
-        const sy = window.scrollY;
+        const sy = window.scrollY * GB_PAR;
         gbDraw(sy, sy + gbVH, alpha, reduceMotion.matches);
       }
 

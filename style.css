@@ -1,12 +1,12 @@
 /* ── Tokens ── */
 :root {
   /* Palette: neutral surfaces, one accent */
-  --bg:        #FAFAF8;
+  --bg:        #F4F7FA;
   --card:      #FFFFFF;
-  /* Cards let the board show through faintly; 85% keeps gray text at
-     4.6:1 even over a ball (WCAG AA) */
+  /* Cards let the board show through faintly; 85% keeps gray text above
+     4.5:1 even over a ball (WCAG AA) */
   --card-surface: rgb(255 255 255 / 0.85);
-  --border:    #E3E6EA;
+  --border:    #DFE5EB;
   --text:      #14202E;
   --text-2:    #5B6673;
   --accent:    #1F4FA3;
@@ -29,21 +29,25 @@
   --s9: 96px;
 
   /* Measures */
-  --measure: 680px;       /* text */
   --wide:    880px;       /* cards and visuals */
   --gutter:  var(--s7);
+  --plate-x: var(--s5);
   --bar-h:   56px;
-  --radius:  8px;
+  /* Radii by function: containers 8, controls 6, media 4 */
+  --radius:    8px;
+  --radius-control: 6px;
+  --radius-media:   4px;
   --hero-board-h: 260px;  /* room for the board's funnel below the hero */
 
   /* Type */
   --fs-name:  56px;
   --fs-h2:    32px;
+  --fs-group: 24px;
+  --fs-feature: 24px;
   --fs-h3:    20px;
   --fs-body:  17px;
   --fs-small: 15px;
   --fs-meta:  14px;
-  --fs-tag:   13px;
 }
 
 /* ── Reset ── */
@@ -88,7 +92,7 @@ a:hover { color: var(--accent-hi); text-decoration-thickness: 2px; }
   background: var(--card);
   border: 1px solid var(--border);
   padding: var(--s2) var(--s4);
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
 }
 .skip-link:focus { top: var(--s3); }
 
@@ -103,9 +107,19 @@ a:hover { color: var(--accent-hi); text-decoration-thickness: 2px; }
   top: 0;
   z-index: 100;
   height: var(--bar-h);
+}
+/* The bar's surface is its own layer, painted over the work menu so the
+   menu can slide out from underneath it */
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
+  pointer-events: none;
 }
+.brand, .topnav > ul > li > a, .menu-toggle { position: relative; z-index: 2; }
 
 .topbar .wrap {
   height: 100%;
@@ -133,10 +147,104 @@ a:hover { color: var(--accent-hi); text-decoration-thickness: 2px; }
   font-weight: 500;
   color: var(--text-2);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 .topnav a:hover { color: var(--text); }
-.topnav a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+.topnav [aria-current="true"] { color: var(--accent); font-weight: 600; }
+
+/* ── Work menu ── */
+.has-menu { position: relative; }
+.menu-toggle {
+  display: block;
+  padding: var(--s2) var(--s3);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.menu-toggle:hover { color: var(--text); }
+/* the caret shows that this item opens, and which way */
+.menu-toggle::after {
+  content: "";
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin-left: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  --menu-x: -50%;
+  width: 296px;
+  margin-top: var(--s2);
+  padding: var(--s3) 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgb(20 32 46 / 0.08);
+
+  /* Closed: tucked up behind the bar (which paints above it, see .topbar
+     ::before), so opening slides it down out of the bar */
+  z-index: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(var(--menu-x), -24px);
+  transition:
+    transform 160ms cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 160ms ease-in,
+    visibility 0s linear 160ms;
+}
+/* invisible bridge so the hover menu survives the gap below the button */
+.menu::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--s2) - 1px); height: var(--s2); }
+.has-menu.open .menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(var(--menu-x), 0);
+  transition:
+    transform 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 120ms ease-out,
+    visibility 0s;
+}
+@media (hover: hover) {
+  .has-menu:hover:not(.suppress) .menu {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(var(--menu-x), 0);
+    transition:
+      transform 240ms cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 120ms ease-out,
+      visibility 0s;
+  }
+}
+/* Reduced motion: a plain fade, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .menu, .has-menu .menu { transform: translate(var(--menu-x), 0) !important; }
+}
+
+.topnav .menu ul { display: block; }
+.topnav .menu a {
+  padding: 6px var(--s4);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text);
+  border-radius: 0;
+}
+.topnav .menu a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.menu-head {
+  padding: var(--s2) var(--s4) var(--s1);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.menu ul + .menu-head { margin-top: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--border); }
 
 /* ── Hero ── */
 .hero { position: relative; z-index: 1; padding-top: var(--s9); }
@@ -165,7 +273,7 @@ a:hover { color: var(--accent-hi); text-decoration-thickness: 2px; }
   font-size: var(--fs-small);
   font-weight: 600;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 .btn-primary:hover { background: var(--accent-hi); color: var(--card); text-decoration: none; }
 
@@ -198,11 +306,10 @@ main { position: relative; z-index: 1; }
 }
 
 .group-title {
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-group);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   margin-bottom: var(--s4);
 }
 .group-title:not(:first-of-type) { margin-top: var(--s8); }
@@ -216,7 +323,15 @@ main { position: relative; z-index: 1; }
 }
 .card + .card { margin-top: var(--s5); }
 
-.card p, .card li { max-width: var(--measure); }
+
+/* ── Plates: no border, just enough page color behind the text ── */
+/* A thin outline around each block; one box per group, never nested */
+.plate {
+  background: var(--card-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--s6);
+}
 
 /* ── Projects ── */
 .project-body > * + * { margin-top: var(--s3); }
@@ -235,25 +350,19 @@ main { position: relative; z-index: 1; }
 }
 .award + .project-title { margin-top: var(--s1); }
 
+/* The piano demo is the lead project: more room, larger title */
+.feature { padding: var(--s7); }
+.feature .project-title { font-size: var(--fs-feature); letter-spacing: -0.02em; }
+.feature .figure { margin-bottom: var(--s6); }
+
 .summary { color: var(--text); }
 
 .bullets { list-style: disc; padding-left: 1.2em; color: var(--text-2); }
 .bullets li + li { margin-top: var(--s2); }
 .bullets li::marker { color: var(--text-2); }
 
-.tags { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.project-body .tags { margin-top: var(--s4); }
-
-.tag {
-  font-size: var(--fs-tag);
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--text-2);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 2px var(--s2);
-  white-space: nowrap;
-}
+.tools { font-size: var(--fs-small); color: var(--text-2); }
+.project-body .tools { margin-top: var(--s4); }
 
 .links {
   display: flex;
@@ -275,15 +384,17 @@ main { position: relative; z-index: 1; }
   justify-content: center;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-media);
   overflow: hidden;
 }
 
+/* width: 100% (not auto) keeps the width/height attributes' aspect ratio,
+   so lazy images reserve their space before they load; contain keeps
+   tall figures uncropped inside the height cap */
 .frame img,
 .frame video {
-  width: auto;
+  width: 100%;
   height: auto;
-  max-width: 100%;
   max-height: 480px;
   object-fit: contain;
 }
@@ -318,8 +429,25 @@ a.frame { text-decoration: none; }
 .play-btn:focus-visible { outline-offset: 4px; border-radius: 50%; }
 .video-frame.playing .play-btn { display: none; }
 
-/* ── About ── */
-.about-card p + p { margin-top: var(--s4); }
+/* ── Past projects: a compact list, least emphasis ── */
+.past-list { display: grid; gap: 0; }
+.past {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s5);
+  padding-block: var(--s5);
+}
+.past:first-child { padding-top: 0; }
+.past:last-child { padding-bottom: 0; }
+.past + .past { border-top: 1px solid var(--border); }
+.past:has(.thumb) { grid-template-columns: 1fr 128px; }
+.past .thumb { order: 2; align-self: start; }
+.past .thumb img { max-height: 160px; }
+.past-body > * + * { margin-top: var(--s2); }
+.past-title { font-size: 18px; font-weight: 650; line-height: 1.35; }
+.past-body p { color: var(--text-2); }
+.past-body .tools { font-size: var(--fs-meta); }
+.past-body .links { margin-top: var(--s3); }
 
 /* ── Resume ── */
 .resume-group + .resume-group { margin-top: var(--s8); }
@@ -339,8 +467,12 @@ a.frame { text-decoration: none; }
 .entry-meta { font-size: var(--fs-meta); color: var(--text-2); white-space: nowrap; }
 
 .entry-role-row { margin-top: var(--s1); }
-.entry .tags { margin-top: var(--s4); }
 .entry .bullets { margin-top: var(--s4); }
+.entry + .entry {
+  border-top: 1px solid var(--border);
+  margin-top: var(--s6);
+  padding-top: var(--s6);
+}
 
 .role-block + .role-block {
   border-top: 1px solid var(--border);
@@ -357,33 +489,20 @@ a.frame { text-decoration: none; }
   grid-template-columns: max-content 1fr;
   gap: var(--s2) var(--s5);
   margin-top: var(--s4);
-  max-width: var(--measure);
 }
 .facts dt { font-size: var(--fs-meta); font-weight: 600; color: var(--text-2); padding-top: 2px; }
 .facts dd { color: var(--text); }
 
 .pubs { display: grid; gap: var(--s4); }
-.pubs li { color: var(--text-2); max-width: var(--measure); }
+.skills { margin-top: 0; }
+.contact { margin-top: 0; align-items: baseline; }
+.pubs li { color: var(--text-2); }
 .pubs strong { color: var(--text); font-weight: 600; }
 
 @media (max-width: 600px) {
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd + dt { margin-top: var(--s3); }
 }
-
-.skills-group + .skills-group { margin-top: var(--s5); }
-.skills-label {
-  display: block;
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  color: var(--text-2);
-  margin-bottom: var(--s2);
-}
-
-/* ── Contact ── */
-.contact-list { display: grid; gap: var(--s3); }
-.contact-list li { display: flex; gap: var(--s4); align-items: baseline; flex-wrap: wrap; }
-.contact-label { width: 72px; font-size: var(--fs-meta); color: var(--text-2); }
 
 
 .site-end { padding-block: var(--s8) var(--s7); }
@@ -404,15 +523,27 @@ a.frame { text-decoration: none; }
     --fs-h2: 28px;
   }
   .hero { padding-top: var(--s8); }
-  .card { padding: var(--s5); }
+  .card, .feature, .plate { padding: var(--s5); }
 }
 
 @media (max-width: 600px) {
-  :root { --gutter: var(--s4); --fs-name: 40px; --fs-h2: 26px; --hero-board-h: 0px; }
+  :root { --gutter: var(--s4); --plate-x: var(--s4); --fs-name: 40px; --fs-h2: 26px; --fs-group: 21px; --fs-feature: 21px; --hero-board-h: 0px; }
   .brand { display: none; }
   .topbar .wrap { justify-content: center; }
-  .topnav a { padding: var(--s2); }
+  .topnav a, .menu-toggle { padding: var(--s2); }
+  /* full-width sheet under the bar on phones */
+  .has-menu { position: static; }
+  .menu {
+    position: fixed;
+    top: var(--bar-h);
+    left: var(--s4); right: var(--s4);
+    width: auto;
+    --menu-x: 0px;
+    max-height: calc(100vh - var(--bar-h) - var(--s5));
+    overflow-y: auto;
+  }
   .frame img, .frame video { max-height: 420px; }
   .section { padding-top: var(--s8); }
-  .contact-label { width: auto; min-width: 56px; }
+  .past:has(.thumb) { grid-template-columns: 1fr 88px; gap: var(--s4); }
+  .past .thumb img { max-height: 120px; }
 }
