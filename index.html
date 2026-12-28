@@ -4,1055 +4,1224 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yuta Kiami</title>
+    <meta name="description" content="Yuta Kiami, Bioengineering and Physics at UCLA: projects, research and resume.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;650;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
   </head>
 
   <body>
+    <a class="skip-link" href="#about">Skip to content</a>
 
-    <canvas id="bg-canvas"></canvas>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- Left sidebar TOC -->
-    <nav class="sidebar">
-      <div class="sidebar-brand">Yuta Kiami</div>
-      <div class="sidebar-nav-wrap">
-
-        <!-- Portfolio nav -->
-        <div id="nav-portfolio" class="sidebar-nav active">
-          <ul class="toc">
-            <li><a href="#about" class="toc-link">About</a></li>
-            <li>
-              <a href="#projects" class="toc-link">Projects</a>
-              <ul class="sub-toc">
-                <li><span class="toc-group-label">Current</span></li>
-                <li><a href="#ssvep" class="toc-link">SSVEP Piano Player</a></li>
-                <li><a href="#hgt" class="toc-link">Epistasis in Plasmid HGT</a></li>
-                <li><a href="#trubalance" class="toc-link">TruBalance Stand</a></li>
-                <li><span class="toc-group-label">Past</span></li>
-                <li><a href="#peptide-vae" class="toc-link">Peptide Curvature VAE</a></li>
-                <li><a href="#flagellum" class="toc-link">Flagellum Classification</a></li>
-                <li><a href="#eeg-seizure" class="toc-link">EEG Seizure Detection</a></li>
-                <li><a href="#tcr" class="toc-link">TCR-β Pipeline</a></li>
-              </ul>
-            </li>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top">Yuta Kiami</a>
+        <nav class="topnav" aria-label="Sections">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
-        </div>
-
-        <!-- Resume nav -->
-        <div id="nav-resume" class="sidebar-nav inactive">
-          <ul class="toc">
-            <li><a href="#about" class="toc-link">About</a></li>
-            <li><a href="#education" class="toc-link">Education</a></li>
-            <li><a href="#technical-skills" class="toc-link">Skills</a></li>
-            <li>
-              <a href="#professional-experience" class="toc-link">Experience</a>
-              <ul class="sub-toc">
-                <li><a href="#wang-lab" class="toc-link">Wang Research Group</a></li>
-                <li><a href="#wong-lab" class="toc-link">Wong Laboratory</a></li>
-                <li><a href="#optofluidics" class="toc-link">Optofluidics Lab</a></li>
-                <li><a href="#fred-hutch" class="toc-link">Fred Hutch</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#leadership" class="toc-link">Leadership</a>
-              <ul class="sub-toc">
-                <li><a href="#crux" class="toc-link">CruX UCLA</a></li>
-                <li><a href="#samueli" class="toc-link">Samueli Engineering</a></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
+        </nav>
       </div>
-    </nav>
+    </header>
 
-    <!-- Main content -->
-    <div class="main-content">
-
-      <!-- Hero (shared) -->
-      <header class="hero">
-        <div class="hero-content">
-          <h1>Yuta Kiami</h1>
-          <h2>Engineering &bull; Physics &bull; Computation</h2>
+    <div class="hero" id="top">
+      <div class="wrap">
+        <h1>Yuta Kiami</h1>
+        <div class="hero-links">
+          <a class="btn-primary" href="#resume">Resume</a>
+          <a href="https://github.com/yut-mk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:ymkiami@g.ucla.edu">Email</a>
         </div>
-      </header>
+      </div>
+      <div class="hero-board" aria-hidden="true"></div>
+    </div>
 
-      <div class="content-body">
+    <main>
 
-        <!-- About (always visible) -->
-        <section id="about">
-          <h3>About Me</h3>
-          <div class="section-body">
-            <p>
-              I'm a third-year student at UCLA studying Physics and Bioengineering, working at the intersection of computational methods, engineering design, and the natural sciences. I enjoy learning and thinking at the scientific level while applying my knowledge and skills to solve real-world problems, whether that's better understanding the physics of antimicrobial peptides with ML, or restoring music playing for those who have lost hand mobility. Looking forward, I hope to grow my technical experience through industry roles with teams building something new. Outside the lab, I play cello, enjoy cooking, and spend as much time as I can skiing or outdoors.
-            </p>
+      <!-- ── About ── -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 class="section-title" id="about-title">About</h2>
+          <div class="card about-card">
+            <p>I'm a fourth-year student at UCLA studying Bioengineering and Physics, and most of my work keeps coming back to one question: how can we model and decode signals in noisy biological systems? I've explored it across brain-computer interfaces, horizontal gene transfer, bacterial image classification, and spatial T-cell sequencing, and the part I enjoy most is figuring out where the noise comes from and finding ways to see through it. Going forward, I want to keep growing my signal processing, machine learning, and modeling skills and build biosensing systems, and I'm currently looking for postgrad roles in a lab, at a startup, or full-time in industry. Outside the lab, I play cello, enjoy cooking, tinker with espresso, and spend as much time as I can skiing or outdoors.</p>
           </div>
-          <div class="tab-switcher">
-            <button class="tab-btn active" data-tab="portfolio">Project Portfolio</button>
-            <button class="tab-btn" data-tab="resume">Resume</button>
+        </div>
+      </section>
+
+      <!-- ── Work ── -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <h2 class="section-title" id="work-title">Work</h2>
+
+          <h3 class="group-title">Current</h3>
+
+          <article class="card project" id="ssvep">
+            <figure class="figure">
+              <div class="frame video-frame">
+                <video width="960" height="720" poster="assets/ssvep-poster.jpg" preload="none" playsinline>
+                  <source src="assets/ssvepdemo.mp4" type="video/mp4">
+                  <source src="assets/ssvepdemo.mov" type="video/quicktime">
+                </video>
+                <button class="play-btn" type="button" aria-label="Play the piano demo video">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z" fill="currentColor"/></svg>
+                </button>
+              </div>
+              <figcaption>Playing notes hands-free with EEG and EMG.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="award">1st place, California Neurotechnology Conference (2026)</p>
+              <h4 class="project-title">SSVEP Brain-Computer Interface Piano Player</h4>
+              <p class="summary">A brain-computer interface that lets users play piano notes hands-free by gazing at flickering visual stimuli (SSVEP).</p>
+              <ul class="bullets">
+                <li>Co-trained a filter-bank TRCA decoder on team-collected EEG, iterating to reach 96% SSVEP classification accuracy.</li>
+                <li>Co-designed the full-stack real-time pipeline: LSL streaming of EEG/EMG, online decoding, and a GUI for playing notes.</li>
+                <li>Independently built a webcam-only alternative (MediaPipe) that cut response time by ~1 s and removed EEG hardware cost.</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">BCI</li>
+                <li class="tag">EEG</li>
+                <li class="tag">FBTRCA</li>
+                <li class="tag">MediaPipe</li>
+              </ul>
+              <p class="links">
+                <a href="assets/UCLA%20CruX%20Comp%20Team%20Presentation.pdf" target="_blank" rel="noopener noreferrer">Competition presentation (PDF)</a>
+                <a href="https://github.com/RyanDewey/EEGPiano" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card project" id="vdj">
+            <div class="project-body">
+              <p class="award">First-author abstract in Blood; poster at ASH 2026, accepted at AGBT 2027</p>
+              <h4 class="project-title">Probabilistic Error Modeling for Spatial V(D)J Clonotypes</h4>
+              <p class="summary">A probabilistic weighted distance for matching high-error spatial T-cell receptor reads, reducing false matches by 35% compared to Hamming distance.</p>
+              <ul class="bullets">
+                <li>Benchmarked Singular Genomics' G4X spatial TCR-seq (3 cohorts, ~41k reads), modeling position-dependent read error to recover usable data from noisy reads.</li>
+                <li>Built a UPGMA clonotype-calling pipeline, cutting ambiguous assignments by 72% vs. Hamming distance at matched yield.</li>
+                <li>Designed permutation null models detecting increased spatial clone clustering in tumor vs. normal tissue (MWU p=0.020).</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">Python</li>
+                <li class="tag">Read-Error Modeling</li>
+                <li class="tag">Clonotype Calling</li>
+                <li class="tag">Spatial Statistics</li>
+              </ul>
+              <p class="links"><a href="https://doi.org/10.1182/blood-2026-5846" target="_blank" rel="noopener noreferrer">ASH abstract in Blood</a><span class="note">Fred Hutch Cancer Center. Manuscript in preparation.</span></p>
+            </div>
+          </article>
+
+          <article class="card project" id="hgt">
+            <figure class="figure">
+              <a class="frame" href="assets/HGT.png" target="_blank" rel="noopener noreferrer" aria-label="Open the HGT entropy plots at full size">
+                <img src="assets/HGT.png" width="1422" height="572" alt="Two line charts. Genotype entropy and plasmid entropy both rise sharply between transfer rates 0.01 and 0.02, then decline slowly, with similar curves for K = 0, 3, 6 and 9." loading="lazy">
+              </a>
+              <figcaption>Genotype and plasmid entropy vs. transfer rate η, for K = 0, 3, 6 and 9.</figcaption>
+            </figure>
+            <div class="project-body">
+              <h4 class="project-title">Epistasis in Plasmid Horizontal Gene Transfer</h4>
+              <p class="summary">Investigating how epistasis, non-additive interactions between plasmids, shapes horizontal gene transfer (HGT) in bacterial populations.</p>
+              <ul class="bullets">
+                <li>Modeling fitness landscapes with the NK framework, tuning K from smooth and additive to highly rugged and multipeaked.</li>
+                <li>Simulating birth, death, mutation and plasmid transfer with Gillespie and Monte Carlo methods, using Numba JIT for a 50x speedup.</li>
+                <li>Sweeping ruggedness, transfer rate and population size to test whether plasmid transfer helps populations escape local fitness peaks.</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">Python</li>
+                <li class="tag">Numba</li>
+                <li class="tag">Gillespie Algorithm</li>
+                <li class="tag">NK Landscapes</li>
+              </ul>
+              <p class="links"><a href="https://drive.google.com/file/d/14oe5zDKBh0sjNh9wZcanhSWCmlGz4cLV/view" target="_blank" rel="noopener noreferrer">Poster (PDF)</a></p>
+            </div>
+          </article>
+
+          <article class="card project" id="trubalance">
+            <div class="project-body">
+              <h4 class="project-title">TruBalance Stand</h4>
+              <p class="summary">A rigid tablet stand defined by a curve that rests at static equilibrium for any angle at which it is placed.</p>
+              <ul class="bullets">
+                <li>Reduced the physical and geometric constraints of the design concept to only two constraint equations.</li>
+                <li>Solved for the constrained parameters numerically in Jupyter, so materials and dimensions are easy to customize.</li>
+                <li>Modeled the design in SolidWorks and am iterating on 3D-printed prototypes.</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">Constraint-Driven Design</li>
+                <li class="tag">Jupyter</li>
+                <li class="tag">SolidWorks</li>
+                <li class="tag">3D Printing</li>
+              </ul>
+              <p class="links"><a href="assets/Trubalance%20Documentation.pdf" target="_blank" rel="noopener noreferrer">Documentation (PDF)</a></p>
+            </div>
+          </article>
+
+          <h3 class="group-title">Past</h3>
+
+          <article class="card project" id="ssvep-compression">
+            <div class="project-body">
+              <h4 class="project-title">SSVEP Signal Compression</h4>
+              <p class="summary">How far SSVEP EEG can be compressed while staying decodable, for a graduate course (BIOENGR 209).</p>
+              <ul class="bullets">
+                <li>Designed a template-PCA matrix compressing SSVEP EEG 12x with &lt;5-point decoding accuracy loss (91.8% to 87.3%).</li>
+                <li>Outperformed random compressed sensing in all 35 subjects at 16x compression (83.5% vs. 58.6% mean accuracy).</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">SSVEP</li>
+                <li class="tag">PCA</li>
+                <li class="tag">Compressed Sensing</li>
+                <li class="tag">Signal Processing</li>
+              </ul>
+              <p class="links"><a href="https://drive.google.com/file/d/1PK1TBoWIcAtHl-Ry1DI_0NDe1bjZEhy-/view" target="_blank" rel="noopener noreferrer">Report (PDF)</a></p>
+            </div>
+          </article>
+
+          <article class="card project" id="knee-brace">
+            <div class="project-body">
+              <h4 class="project-title">Sensor-Integrated Assistive Knee Brace</h4>
+              <p class="summary">Classifying knee-brace exercise form from sensor data, with the Biomedical Engineering Society design team.</p>
+              <ul class="bullets">
+                <li>Classified knee-brace exercise form with an MLP head on NormWear foundation-model embeddings (0.714 AUROC).</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">MLP</li>
+                <li class="tag">NormWear</li>
+                <li class="tag">Foundation Models</li>
+                <li class="tag">Wearable Sensors</li>
+              </ul>
+              <p class="links"><a href="https://docs.google.com/presentation/d/1EMA2aZTTubBOcs6gnnn3CDi7clCpgQOrrcX-HuNCAXw/edit" target="_blank" rel="noopener noreferrer">Overview (slides)</a></p>
+            </div>
+          </article>
+
+          <article class="card project" id="peptide-vae">
+            <figure class="figure">
+              <a class="frame" href="assets/Zoopeptides.png" target="_blank" rel="noopener noreferrer" aria-label="Open the peptide curvature heatmaps at full size">
+                <img src="assets/Zoopeptides.png" width="800" height="1150" alt="Seven heatmaps titled The Zoo, one per peptide from LL37 to mouse, showing curvature scores by window length and starting position." loading="lazy">
+              </a>
+              <figcaption>Sliding-window curvature analysis of seven peptides, by window length and starting position.</figcaption>
+            </figure>
+            <div class="project-body">
+              <h4 class="project-title">Peptide Curvature VAE Pipeline</h4>
+              <p class="summary">A pipeline that windows protein sequences and scores antimicrobial-peptide potential, giving position-resolved membrane curvature profiles.</p>
+              <ul class="bullets">
+                <li>Spliced peptide sequences into overlapping segments of varying lengths for sub-sequence analysis.</li>
+                <li>Integrated a pretrained Variational Autoencoder (VAE), scoring negative or positive Gaussian curvature affinity with a K-Nearest Neighbors classifier in its latent space.</li>
+                <li>Applied the pipeline to score viral peptides' antimicrobial potential to estimate inflammatory risk, automated end-to-end in Julia and Bash.</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">VAE</li>
+                <li class="tag">KNN</li>
+                <li class="tag">Julia</li>
+                <li class="tag">Bioinformatics</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card project" id="flagellum">
+            <figure class="figure">
+              <a class="frame" href="assets/mosaic.png" target="_blank" rel="noopener noreferrer" aria-label="Open the bacterial image mosaic at full size">
+                <img src="assets/mosaic.png" width="1360" height="1092" alt="A grid of small grayscale bacterial microscopy crops separated by colored lines." loading="lazy">
+              </a>
+              <figcaption>A sample of bacterial images from the classification dataset.</figcaption>
+            </figure>
+            <div class="project-body">
+              <h4 class="project-title">Flagellum Image Classification</h4>
+              <p class="summary">A Flux.jl CNN pipeline that classifies 10,000+ bacterial images for flagellum activity-state determination.</p>
+              <ul class="bullets">
+                <li>Improved accuracy from 38% to 64% through preprocessing, CNN architecture tuning, and hyperparameter sweeps.</li>
+                <li>Built an image-labeling application enabling 600+ annotations/hour for training-data generation.</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">CNN</li>
+                <li class="tag">Flux.jl</li>
+                <li class="tag">Julia</li>
+                <li class="tag">Image Processing</li>
+              </ul>
+              <p class="links"><a href="https://docs.google.com/document/d/13vsr4qqfssgb__cK9wCW5V8eifpOgNCt_pPe3TjgNVQ/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Documentation</a></p>
+            </div>
+          </article>
+
+          <article class="card project" id="eeg-seizure">
+            <div class="project-body">
+              <h4 class="project-title">EEG Seizure Detection</h4>
+              <p class="summary">Automatic seizure detection on the Bonn EEG dataset, reaching 96% accuracy (F1 0.90), for BE 175.</p>
+              <ul class="bullets">
+                <li>Reimplemented Himalyan &amp; Gupta's (2024) DWT + SVM seizure-detection pipeline on the Bonn EEG dataset.</li>
+                <li>Replaced wavelet features with PCA on raw signals, matching or exceeding our DWT baseline (96% accuracy, F1 0.90).</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">SVM</li>
+                <li class="tag">DWT</li>
+                <li class="tag">PCA</li>
+                <li class="tag">SciPy</li>
+              </ul>
+              <p class="links"><a href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Documentation (PDF)</a></p>
+            </div>
+          </article>
+
+          <article class="card project" id="tcr">
+            <figure class="figure">
+              <a class="frame" href="assets/pymol.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open the protein alignment at full size">
+                <img src="assets/pymol.jpeg" width="916" height="1000" alt="Two overlaid protein ribbon structures, one blue and one salmon, on a black background." loading="lazy">
+              </a>
+              <figcaption>PyMOL alignment of two protein structures.</figcaption>
+            </figure>
+            <div class="project-body">
+              <h4 class="project-title">TCR-&beta; Linker Design Pipeline</h4>
+              <p class="summary">A Rosetta pipeline that generated 1,300+ TCR-stabilizing linkers, filtered to ~10 via orthogonal AlphaFold/RoseTTAFold checks.</p>
+              <ul class="bullets">
+                <li>Evaluated linker designs with AlphaFold, RoseTTAFold, ESMFold and OmegaFold.</li>
+                <li>Applied the pipeline to deliver stabilized TCR-&beta; scaffolds to a startup for use as attachment points in a drug-delivery system.</li>
+              </ul>
+              <ul class="tags" aria-label="Skills">
+                <li class="tag">Rosetta</li>
+                <li class="tag">AlphaFold</li>
+                <li class="tag">RoseTTAFold</li>
+                <li class="tag">Python</li>
+              </ul>
+              <p class="links"><a href="https://github.com/yut-mk/TCRDesign/" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ── Resume ── -->
+      <section class="section" id="resume" aria-labelledby="resume-title">
+        <div class="wrap">
+          <h2 class="section-title" id="resume-title">Resume</h2>
+
+          <div class="resume-group" id="education">
+            <h3 class="group-title">Education</h3>
+            <div class="card entry">
+              <div class="entry-head">
+                <span class="entry-org">University of California, Los Angeles</span>
+                <span class="entry-meta">June 2027</span>
+              </div>
+              <div class="entry-role-row">
+                <span class="entry-role">Bioengineering B.S. &amp; Physics B.A.</span>
+                <span class="entry-meta">GPA: 3.94 / 4.00</span>
+              </div>
+              <dl class="facts">
+                <dt>Coursework</dt>
+                <dd>Signal and Image Processing for Biomedicine (graduate), Statistical Physics of Living Systems (graduate), Machine Learning and Data-Driven Modeling in Bioengineering, Probability and Statistics (ECE)</dd>
+                <dt>Capstone</dt>
+                <dd>Benchmarking generative perturbation models' generalization against linear baselines across increasingly strict splits.</dd>
+              </dl>
+            </div>
           </div>
-        </section>
 
-        <!-- ── Portfolio tab ── -->
-        <div id="tab-portfolio" class="tab-content active">
+          <div class="resume-group" id="technical-skills">
+            <h3 class="group-title">Technical Skills</h3>
+            <div class="card">
+              <div class="skills-group">
+                <span class="skills-label">Languages</span>
+                <ul class="tags">
+                  <li class="tag">Python</li>
+                  <li class="tag">C++</li>
+                  <li class="tag">Julia</li>
+                  <li class="tag">MATLAB</li>
+                  <li class="tag">Bash</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <span class="skills-label">Libraries</span>
+                <ul class="tags">
+                  <li class="tag">NumPy</li>
+                  <li class="tag">pandas</li>
+                  <li class="tag">scikit-learn</li>
+                  <li class="tag">PyTorch</li>
+                  <li class="tag">Numba</li>
+                  <li class="tag">SciPy</li>
+                  <li class="tag">Matplotlib</li>
+                  <li class="tag">Jupyter</li>
+                  <li class="tag">PyLSL</li>
+                  <li class="tag">Flux.jl</li>
+                  <li class="tag">Pluto</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <span class="skills-label">Machine Learning</span>
+                <ul class="tags">
+                  <li class="tag">CNNs</li>
+                  <li class="tag">DNNs</li>
+                  <li class="tag">VAE</li>
+                  <li class="tag">MLP</li>
+                  <li class="tag">SVM</li>
+                  <li class="tag">PCA</li>
+                  <li class="tag">KNN</li>
+                  <li class="tag">FBTRCA</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <span class="skills-label">Signals &amp; Vision</span>
+                <ul class="tags">
+                  <li class="tag">Signal Processing</li>
+                  <li class="tag">FFT</li>
+                  <li class="tag">DWT</li>
+                  <li class="tag">Filter Banks</li>
+                  <li class="tag">Bandpass Filtering</li>
+                  <li class="tag">Epoch Segmentation</li>
+                  <li class="tag">Computer Vision (MediaPipe)</li>
+                  <li class="tag">LSL</li>
+                  <li class="tag">Lab Recorder</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <span class="skills-label">Statistics &amp; Simulation</span>
+                <ul class="tags">
+                  <li class="tag">Spatial Statistics</li>
+                  <li class="tag">Stochastic Modeling</li>
+                  <li class="tag">Experimental Design</li>
+                  <li class="tag">Monte Carlo</li>
+                  <li class="tag">Gillespie Algorithm</li>
+                  <li class="tag">NK Landscapes</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <span class="skills-label">Genomics &amp; Protein Design</span>
+                <ul class="tags">
+                  <li class="tag">TCR/BCR Clonotype Calling</li>
+                  <li class="tag">Read-Error Modeling</li>
+                  <li class="tag">AlphaFold</li>
+                  <li class="tag">Rosetta</li>
+                  <li class="tag">RoseTTAFold</li>
+                  <li class="tag">ESMFold</li>
+                  <li class="tag">OmegaFold</li>
+                  <li class="tag">PyMOL</li>
+                </ul>
+              </div>
+              <div class="skills-group">
+                <span class="skills-label">Tools &amp; Fabrication</span>
+                <ul class="tags">
+                  <li class="tag">Git</li>
+                  <li class="tag">Linux</li>
+                  <li class="tag">HPC</li>
+                  <li class="tag">SolidWorks</li>
+                  <li class="tag">3D Printing</li>
+                  <li class="tag">PDMS Fabrication</li>
+                  <li class="tag">Laser Microfabrication</li>
+                </ul>
+              </div>
+            </div>
+          </div>
 
-          <section id="projects">
-            <h3>Projects</h3>
+          <div class="resume-group" id="publications">
+            <h3 class="group-title">Publications &amp; Presentations</h3>
+            <div class="card">
+              <ul class="pubs">
+                <li><strong>Kiami Y</strong>, et al. Probabilistic Error Modeling for In Situ Spatial V(D)J Clonotype Reconstruction in FFPE Tissues. <em>Advances in Genome Biology and Technology (AGBT) General Meeting</em>, Mar 2027. Poster (accepted).</li>
+                <li><strong>Kiami Y</strong>, et al. Clonotypic Analysis of Spatially Resolved TCRB and IGH Sequences in Graft-vs.-Host Disease. <em>Blood</em>. 2026;148(Suppl 1):5846. Poster, ASH Annual Meeting, Dec 2026. <a href="https://doi.org/10.1182/blood-2026-5846" target="_blank" rel="noopener noreferrer">doi:10.1182/blood-2026-5846</a></li>
+              </ul>
+            </div>
+          </div>
 
-            <!-- Current Projects -->
-            <div class="project-group" id="current-projects">
-              <button class="group-toggle" aria-expanded="true">
-                <span class="group-toggle-label">Current Projects</span>
-                <span class="group-toggle-count">3</span>
-                <span class="chevron">▾</span>
-              </button>
-              <div class="group-content-wrapper">
-                <div class="group-content">
+          <div class="resume-group" id="research-experience">
+            <h3 class="group-title">Research Experience</h3>
 
-                  <div class="project" id="ssvep">
-                    <h4>SSVEP Brain-Computer Interface Piano Player</h4>
-                    <div class="skills">
-                      <span class="tag">BCI</span>
-                      <span class="tag">EEG</span>
-                      <span class="tag">FBTRCA</span>
-                      <span class="tag">Python</span>
-                      <span class="tag">Signal Processing</span>
-                      <span class="tag">UI/UX</span>
-                      <span class="tag">Real-Time Classification</span>
-                    </div>
-                    <ul>
-                      <li>Built a brain-computer interface system allowing users to play piano notes hands-free by gazing at flickering visual stimuli (SSVEP).</li>
-                      <li>Developed an integrated UI combining an EEG data collection interface and a live classification display, enabling seamless transitions between training and performance modes.</li>
-                      <li>Implemented and trained Filter Bank Task-Related Component Analysis (FBTRCA), a state-of-the-art SSVEP decoding algorithm, achieving robust multi-class frequency discrimination.</li>
-                      <li>Mapped decoded SSVEP frequencies to piano notes, triggering audio playback with EMG to create a fully functional BCI musical instrument.</li>
-                      <li>Iterated filter bank parameters and epoch lengths to maximize accuracy.</li>
-                    </ul>
-                    <video src="assets/ssvepdemo.mov" poster="assets/ssvep.png" controls playsinline muted></video>
-                    <a class="doc-link" href="assets/UCLA CruX Comp Team Presentation.pdf" target="_blank" rel="noopener noreferrer">CruX Competition Presentation &rarr;</a>
-                  </div>
-
-                  <div class="project" id="hgt">
-                    <h4>Epistasis in Plasmid Horizontal Gene Transfer</h4>
-                    <div class="skills">
-                      <span class="tag">Evolutionary Biology</span>
-                      <span class="tag">NK Landscapes</span>
-                      <span class="tag">Gillespie Algorithm</span>
-                      <span class="tag">Monte Carlo</span>
-                      <span class="tag">Python</span>
-                      <span class="tag">Stochastic Simulation</span>
-                      <span class="tag">Epistasis</span>
-                      <span class="tag">Numba</span>
-                      <span class="tag">NumPy</span>
-                      <span class="tag">Pandas</span>
-                    </div>
-                    <ul>
-                      <li>Investigating how epistasis, non-additive interactions between plasmids, shapes the dynamics of horizontal gene transfer (HGT) via plasmids in bacterial populations.</li>
-                      <li>Modeling fitness landscapes using the NK framework, tuning the epistasis parameter K to produce landscapes ranging from smooth and additive to highly rugged and multipeaked.</li>
-                      <li>Simulating population-level evolutionary dynamics using the Gillespie and Monte Carlo algorithms for stochastic kinetics, capturing birth, death, mutation, and plasmid transfer events at the individual level.</li>
-                      <li>Systematically iterating over landscape ruggedness, transfer rate, and population size parameters to map out how HGT interacts with epistatic structure to facilitate or impede adaptation.</li>
-                      <li>Probing whether plasmid-mediated gene transfer acts as an escape mechanism from local fitness peaks on rugged landscapes, and under what epistatic regimes HGT is most evolutionarily advantageous.</li>
-                    </ul>
-                    <img src="assets/HGT.png" alt="Epistasis in Plasmid HGT simulation" />
-                  </div>
-
-                  <div class="project" id="trubalance">
-                    <h4>TruBalance Stand</h4>
-                    <div class="skills">
-                      <span class="tag">Constraint-Driven Design</span>
-                      <span class="tag">Jupyter</span>
-                      <span class="tag">SolidWorks</span>
-                      <span class="tag">Prototyping</span>
-                      <span class="tag">3D Printing</span>
-                    </div>
-                    <ul>
-                      <li>Creating a rigid tablet stand defined by a curve that rests at static equilibrium for any angle at which the stand can be placed.</li>
-                      <li>Considered physical and geometrical constraints to work out an initial design concept, reducing to only two constraint equations.</li>
-                      <li>Used Jupyter to numerically solve for constrained parameters, allowing for easy material and dimensional customizability.</li>
-                      <li>Modeled the design in SolidWorks to allow prototyping.</li>
-                      <li>Currently creating prototypes using 3D printing, making practical and design improvements with each iteration.</li>
-                    </ul>
-                    <a class="doc-link" href="assets/Trubalance Documentation.pdf" target="_blank" rel="noopener noreferrer">Documentation &rarr;</a>
-                  </div>
-
+            <div class="card entry" id="fred-hutch">
+              <div class="entry-head">
+                <span class="entry-org">Fred Hutch Cancer Center</span>
+                <span class="entry-meta">Seattle, WA</span>
+              </div>
+              <div class="role-block">
+                <div class="entry-role-row">
+                  <span class="entry-role">Computational Genomics Intern</span>
+                  <span class="entry-meta">Jun 2026 – Present</span>
                 </div>
+                <p class="entry-note">First-author ASH abstract published in Blood. Provisional patent; manuscript in preparation.</p>
+                <ul class="bullets">
+                  <li>Benchmarked Singular Genomics' G4X spatial TCR-seq (3 cohorts, ~41k reads), recovering usable data from noisy reads.</li>
+                  <li>Modeled position-dependent read error to develop a weighted distance, reducing false matches by 35% at fixed sensitivity.</li>
+                  <li>Built a UPGMA clonotype-calling pipeline, cutting ambiguous assignments by 72% vs. Hamming distance at matched yield.</li>
+                  <li>Designed permutation null models detecting increased spatial clone clustering in tumor vs. normal tissue (MWU p=0.020).</li>
+                </ul>
+              </div>
+              <div class="role-block">
+                <div class="entry-role-row">
+                  <span class="entry-role">Computational Protein Design Intern</span>
+                  <span class="entry-meta">Jun 2024 – Sep 2024</span>
+                </div>
+                <ul class="bullets">
+                  <li>Built a Rosetta pipeline generating 1,300+ TCR-stabilizing linkers, filtered to ~10 via orthogonal AlphaFold/RoseTTAFold.</li>
+                  <li>Applied the pipeline to deliver stabilized TCR-&beta; scaffolds to a startup for use as attachment points in a drug-delivery system.</li>
+                </ul>
+                <p class="links entry-links"><a href="https://github.com/yut-mk/TCRDesign/" target="_blank" rel="noopener noreferrer">GitHub</a></p>
               </div>
             </div>
 
-            <!-- Past Projects -->
-            <div class="project-group" id="past-projects">
-              <button class="group-toggle" aria-expanded="true">
-                <span class="group-toggle-label">Past Projects</span>
-                <span class="group-toggle-count">4</span>
-                <span class="chevron">▾</span>
-              </button>
-              <div class="group-content-wrapper">
-                <div class="group-content">
-
-                  <div class="project" id="peptide-vae">
-                    <h4>Peptide Curvature VAE Pipeline</h4>
-                    <div class="skills">
-                      <span class="tag">VAE</span>
-                      <span class="tag">KNN</span>
-                      <span class="tag">Julia</span>
-                      <span class="tag">Bash</span>
-                      <span class="tag">Dimensionality Reduction</span>
-                      <span class="tag">Bioinformatics</span>
-                    </div>
-                    <ul>
-                      <li>Automated a pipeline to splice peptide sequences into overlapping segments of varying lengths, enabling sub-sequence level analysis of membrane curvature affinity.</li>
-                      <li>Passed spliced segments through a Variational Autoencoder (VAE) to produce low-dimensional embeddings encoding the physical and biochemical properties of each peptide fragment.</li>
-                      <li>Applied a K-Nearest Neighbors classifier in the VAE latent space to assign each segment a negative Gaussian curvature (NGC) or positive Gaussian curvature (PGC) affinity score based on proximity to labeled reference peptides.</li>
-                      <li>Visualized classification results across peptide length to provide interpretable, position-resolved curvature profiles for downstream analysis.</li>
-                      <li>Automated the full workflow end-to-end using Julia and Bash scripting, enabling rapid throughput across large peptide libraries.</li>
-                    </ul>
-                    <img src="assets/Zoopeptides.png" alt="Peptide curvature hotspot visualization" />
-                  </div>
-
-                  <div class="project" id="flagellum">
-                    <h4>Flagellum Image Classification</h4>
-                    <div class="skills">
-                      <span class="tag">CNN</span>
-                      <span class="tag">Julia</span>
-                      <span class="tag">Pluto</span>
-                      <span class="tag">Image Processing</span>
-                      <span class="tag">Bash</span>
-                    </div>
-                    <ul>
-                      <li>Built a deep learning pipeline to classify 10,000+ bacterial images with high throughput and reproducibility.</li>
-                      <li>Designed a streamlined interface for manual labeling, enabling 600+ images/hour for training data generation.</li>
-                      <li>Tuned model architectures to boost accuracy and training efficiency, achieving 50%+ accuracy improvements.</li>
-                      <li>Experimented with diverse datasets and processing, boosting model accuracy by 30%.</li>
-                    </ul>
-                    <img src="assets/mosaic.png" alt="Flagellum mosaic" />
-                  </div>
-
-                  <div class="project" id="eeg-seizure">
-                    <h4>EEG Seizure Detection</h4>
-                    <div class="skills">
-                      <span class="tag">DWT</span>
-                      <span class="tag">Jupyter</span>
-                      <span class="tag">SciPy</span>
-                      <span class="tag">SVM</span>
-                      <span class="tag">PCA</span>
-                    </div>
-                    <ul>
-                      <li>Used machine learning methods to create software that automatically classifies EEG as seizure/non-seizure.</li>
-                      <li>Processed the signals two ways: one using DWT (discrete wavelet transform) and the other using PCA.</li>
-                      <li>Used SVM to classify EEG signals, achieving 96% accuracy, 90% precision, and 90% recall.</li>
-                    </ul>
-                    <a class="doc-link" href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Documentation &rarr;</a>
-                  </div>
-
-                  <div class="project" id="tcr">
-                    <h4>TCR-&beta; Design Pipeline</h4>
-                    <div class="skills">
-                      <span class="tag">Jupyter</span>
-                      <span class="tag">Bash</span>
-                      <span class="tag">AlphaFold</span>
-                      <span class="tag">OmegaFold</span>
-                      <span class="tag">ESMFold</span>
-                      <span class="tag">Pandas</span>
-                      <span class="tag">NumPy</span>
-                      <span class="tag">Matplotlib</span>
-                    </div>
-                    <ul>
-                      <li>Partnered with a startup and applied my method to design a linker for a TCR-beta structure that could create drug delivery that is more specific, and navigates the body with greater efficiency.</li>
-                      <li>Developed a method to computationally design and evaluate 1300+ protein linkers for TCR complexes using AlphaFold, ESMFold, RoseTTAFold, and OmegaFold, facilitating in vitro testing.</li>
-                      <li>(Reach out for GitHub repository.)</li>
-                    </ul>
-                    <img src="assets/pymol.jpeg" alt="PyMOL protein alignment example" />
-                  </div>
-
-                </div>
+            <div class="card entry" id="wong-lab">
+              <div class="entry-head">
+                <span class="entry-org">Gerard Wong Laboratory</span>
+                <span class="entry-meta">Los Angeles, CA</span>
               </div>
+              <div class="entry-role-row">
+                <span class="entry-role">Undergraduate Researcher</span>
+                <span class="entry-meta">May 2025 – Jun 2026</span>
+              </div>
+              <ul class="bullets">
+                <li>Built a Flux.jl CNN pipeline to classify 10,000+ bacterial images for flagellum activity-state determination.</li>
+                <li>Improved accuracy from 38% to 64% through preprocessing, CNN architecture tuning, and hyperparameter sweeps.</li>
+                <li>Built an image-labeling application enabling 600+ annotations/hour for training-data generation.</li>
+                <li>Integrated a pretrained VAE into a pipeline that windows protein sequences and scores antimicrobial-peptide potential, applied to viral peptides to estimate inflammatory risk.</li>
+              </ul>
+              <p class="links entry-links"><a href="https://docs.google.com/document/d/13vsr4qqfssgb__cK9wCW5V8eifpOgNCt_pPe3TjgNVQ/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Documentation</a></p>
             </div>
 
-          </section>
-        </div><!-- /#tab-portfolio -->
-
-        <!-- ── Resume tab ── -->
-        <div id="tab-resume" class="tab-content">
-
-          <section id="education">
-            <h3>Education</h3>
-            <div class="experience">
-              <div class="experience-header">
-                <span class="experience-org">University of California, Los Angeles</span>
-                <span class="experience-date">June 2027</span>
+            <div class="card entry" id="wang-lab">
+              <div class="entry-head">
+                <span class="entry-org">Shenshen Wang Theoretical Research Group</span>
+                <span class="entry-meta">Los Angeles, CA</span>
               </div>
-              <div class="experience-role-row">
-                <span class="experience-role">Physics B.A. &amp; Bioengineering B.S.</span>
-                <span class="experience-meta">GPA: 3.94 / 4.00</span>
+              <div class="entry-role-row">
+                <span class="entry-role">Undergraduate Researcher</span>
+                <span class="entry-meta">May 2025 – Present</span>
               </div>
-              <div class="skills" style="margin-top:14px;">
-                <span class="tag">Computer Science</span>
-                <span class="tag">Machine Learning</span>
-                <span class="tag">Transducers</span>
-                <span class="tag">Biomolecular Material Science</span>
-                <span class="tag">Mass Transport</span>
-                <span class="tag">Thermodynamics</span>
-                <span class="tag">Quantum Mechanics</span>
-              </div>
-            </div>
-          </section>
-
-          <section id="technical-skills">
-            <h3>Technical Skills</h3>
-            <div class="section-body">
-              <div class="skills-group">
-                <span class="skills-group-label">Languages</span>
-                <div class="skills">
-                  <span class="tag">Python</span>
-                  <span class="tag">C++</span>
-                  <span class="tag">MATLAB</span>
-                  <span class="tag">Julia</span>
-                  <span class="tag">Bash</span>
-                </div>
-              </div>
-              <div class="skills-group">
-                <span class="skills-group-label">Python Libraries</span>
-                <div class="skills">
-                  <span class="tag">NumPy</span>
-                  <span class="tag">Pandas</span>
-                  <span class="tag">SciPy</span>
-                  <span class="tag">Numba</span>
-                  <span class="tag">Matplotlib</span>
-                  <span class="tag">Jupyter</span>
-                  <span class="tag">PyLSL</span>
-                </div>
-              </div>
-              <div class="skills-group">
-                <span class="skills-group-label">Machine Learning</span>
-                <div class="skills">
-                  <span class="tag">CNN</span>
-                  <span class="tag">DNN</span>
-                  <span class="tag">VAE</span>
-                  <span class="tag">SVM</span>
-                  <span class="tag">PCA</span>
-                  <span class="tag">KNN</span>
-                  <span class="tag">FBTRCA</span>
-                </div>
-              </div>
-              <div class="skills-group">
-                <span class="skills-group-label">Signal Processing</span>
-                <div class="skills">
-                  <span class="tag">FFT</span>
-                  <span class="tag">DWT</span>
-                  <span class="tag">Filter Banks</span>
-                  <span class="tag">Bandpass Filtering</span>
-                  <span class="tag">Epoch Segmentation</span>
-                </div>
-              </div>
-              <div class="skills-group">
-                <span class="skills-group-label">Simulation</span>
-                <div class="skills">
-                  <span class="tag">Monte Carlo</span>
-                  <span class="tag">Gillespie Algorithm</span>
-                  <span class="tag">Stochastic Simulation</span>
-                </div>
-              </div>
-              <div class="skills-group">
-                <span class="skills-group-label">Tools</span>
-                <div class="skills">
-                  <span class="tag">SolidWorks</span>
-                  <span class="tag">LSL</span>
-                  <span class="tag">Lab Recorder</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="professional-experience">
-            <h3>Professional Experience</h3>
-
-            <div class="experience" id="wang-lab">
-              <div class="experience-header">
-                <span class="experience-org">Shenshen Wang Theoretical Research Group</span>
-                <span class="experience-location">Los Angeles, CA</span>
-              </div>
-              <div class="experience-role-row">
-                <span class="experience-role">Undergraduate Researcher</span>
-                <span class="experience-date">May 2025 – Present</span>
-              </div>
-              <div class="skills">
-                <span class="tag">Python</span>
-                <span class="tag">Numba JIT</span>
-                <span class="tag">NumPy</span>
-                <span class="tag">Pandas</span>
-                <span class="tag">Matplotlib</span>
-                <span class="tag">Monte Carlo</span>
-                <span class="tag">Gillespie Algorithm</span>
-                <span class="tag">NK Landscapes</span>
-                <span class="tag">Stochastic Simulation</span>
-              </div>
-              <ul>
-                <li>Independently designed a model of plasmid HGT on NK landscapes to quantify how epistasis drives persistence.</li>
-                <li>Built a Python simulation pipeline and achieved 50x speedup via Numba JIT, enabling large-scale parameter sweeps.</li>
+              <ul class="bullets">
+                <li>Modeled horizontal gene transfer on NK fitness landscapes to simulate population dynamics and evolutionary trajectories.</li>
+                <li>Accelerated scientific Python simulations 50x with Numba JIT to enable large-scale parameter sweeps.</li>
                 <li>Complemented stochastic simulations with analytical derivations to cross-validate results and identify closed-form regimes.</li>
-                <li>Translated findings into visualizations and presentations, partnering with wet-lab collaborators to test predictions.</li>
+                <li>Translated findings into visualizations and presentations, collaborating with wet-lab researchers to test predictions.</li>
               </ul>
+              <p class="links entry-links"><a href="https://drive.google.com/file/d/14oe5zDKBh0sjNh9wZcanhSWCmlGz4cLV/view" target="_blank" rel="noopener noreferrer">Poster (PDF)</a></p>
             </div>
 
-            <div class="experience" id="wong-lab">
-              <div class="experience-header">
-                <span class="experience-org">Gerard Wong Laboratory</span>
-                <span class="experience-location">Los Angeles, CA</span>
+            <div class="card entry" id="optofluidics">
+              <div class="entry-head">
+                <span class="entry-org">UCLA Optofluidics Systems Laboratory</span>
+                <span class="entry-meta">Los Angeles, CA</span>
               </div>
-              <div class="experience-role-row">
-                <span class="experience-role">Undergraduate Researcher</span>
-                <span class="experience-date">May 2025 – Present</span>
+              <div class="entry-role-row">
+                <span class="entry-role">Undergraduate Researcher</span>
+                <span class="entry-meta">Nov 2024 – June 2025</span>
               </div>
-              <div class="skills">
-                <span class="tag">Python</span>
-                <span class="tag">Julia</span>
-                <span class="tag">Bash</span>
-                <span class="tag">Pluto</span>
-                <span class="tag">CNN</span>
-                <span class="tag">DNN</span>
-                <span class="tag">VAE</span>
-                <span class="tag">KNN</span>
-                <span class="tag">NumPy</span>
-                <span class="tag">SciPy</span>
-                <span class="tag">Image Processing</span>
-              </div>
-              <ul>
-                <li>Built a deep learning pipeline to classify 10,000+ bacterial data images with high throughput and accuracy.</li>
-                <li>Designed a streamlined interface for manual data labeling, enabling 600+ images/hour for training data generation.</li>
-                <li>Tuned model architectures and experimented with image processing methods, achieving a 43% improvement in accuracy.</li>
-                <li>Designed and automated a data analysis and visualization pipeline for peptide fragments using Notebooks and Bash scripts.</li>
-              </ul>
-            </div>
-
-            <div class="experience" id="optofluidics">
-              <div class="experience-header">
-                <span class="experience-org">UCLA Optofluidics Systems Laboratory</span>
-                <span class="experience-location">Los Angeles, CA</span>
-              </div>
-              <div class="experience-role-row">
-                <span class="experience-role">Undergraduate Researcher</span>
-                <span class="experience-date">Nov 2024 – June 2025</span>
-              </div>
-              <div class="skills">
-                <span class="tag">PDMS Fabrication</span>
-                <span class="tag">Laser Microfabrication</span>
-                <span class="tag">Acoustofluidics</span>
-                <span class="tag">Thermal Bonding</span>
-                <span class="tag">Degassing</span>
-                <span class="tag">Single-Cell Manipulation</span>
-                <span class="tag">Chip Prototyping</span>
-              </div>
-              <ul>
+              <ul class="bullets">
                 <li>Prototyped graphite-PDMS acoustofluidic chips for single-cell manipulation, allowing for efficient iteration of designs.</li>
                 <li>Applied laser microfabrication and automation to produce 60+ microscopic air cavities per minute in graphite chips.</li>
                 <li>Applied a complex fabrication process, including degassing, thermal bonding, and laser manufacturing.</li>
               </ul>
             </div>
+          </div>
 
-            <div class="experience" id="fred-hutch">
-              <div class="experience-header">
-                <span class="experience-org">Fred Hutch Cancer Center</span>
-                <span class="experience-location">Seattle, WA</span>
+          <div class="resume-group" id="leadership">
+            <h3 class="group-title">Projects &amp; Leadership</h3>
+
+            <div class="card entry" id="bioengr-209">
+              <div class="entry-head">
+                <span class="entry-org">BIOENGR 209 Final Project Team</span>
+                <span class="entry-meta">Los Angeles, CA</span>
               </div>
-              <div class="experience-role-row">
-                <span class="experience-role">Computational Research Intern</span>
-                <span class="experience-date">Jun 2024 – Sep 2024</span>
+              <div class="entry-role-row">
+                <span class="entry-role">SSVEP Signal Compression</span>
+                <span class="entry-meta">Nov 2026 – Dec 2026</span>
               </div>
-              <div class="skills">
-                <span class="tag">Python</span>
-                <span class="tag">Bash</span>
-                <span class="tag">AlphaFold</span>
-                <span class="tag">RoseTTAFold</span>
-                <span class="tag">ESMFold</span>
-                <span class="tag">OmegaFold</span>
-                <span class="tag">Pandas</span>
-                <span class="tag">NumPy</span>
-                <span class="tag">Matplotlib</span>
-                <span class="tag">PyMOL</span>
-              </div>
-              <ul>
-                <li>Developed a computational pipeline to design and evaluate 1300+ protein linkers, integrating AlphaFold and RoseTTAFold.</li>
-                <li>Partnered with a startup to apply my pipeline for a novel TCR-&beta; drug delivery system to increase delivery efficiency by 23%.</li>
-                <li>Organized and presented findings to collaborators, including Nobel laureate Dr. David Baker (Institute for Protein Design).</li>
+              <ul class="bullets">
+                <li>Designed a template-PCA matrix compressing SSVEP EEG 12x with &lt;5-point decoding accuracy loss (91.8% to 87.3%).</li>
+                <li>Outperformed random compressed sensing in all 35 subjects at 16x compression (83.5% vs. 58.6% mean accuracy).</li>
               </ul>
+              <p class="links entry-links"><a href="https://drive.google.com/file/d/1PK1TBoWIcAtHl-Ry1DI_0NDe1bjZEhy-/view" target="_blank" rel="noopener noreferrer">Report (PDF)</a></p>
             </div>
 
-          </section>
-
-          <section id="leadership">
-            <h3>Leadership &amp; Clubs</h3>
-
-            <div class="experience" id="crux">
-              <div class="experience-header">
-                <span class="experience-org">CruX UCLA</span>
-                <span class="experience-location">Los Angeles, CA</span>
+            <div class="card entry" id="crux">
+              <div class="entry-head">
+                <span class="entry-org">CruX UCLA</span>
+                <span class="entry-meta">Los Angeles, CA</span>
               </div>
-
-              <div class="experience-role-block">
-                <div class="experience-role-row">
-                  <span class="experience-role">Educational Vice President</span>
-                  <span class="experience-date">Mar 2026 – Present</span>
+              <div class="role-block">
+                <div class="entry-role-row">
+                  <span class="entry-role">Educational Vice President</span>
+                  <span class="entry-meta">Mar 2026 – Present</span>
                 </div>
-                <div class="skills">
-                  <span class="tag">EEG</span>
-                  <span class="tag">SSVEP</span>
-                  <span class="tag">FBTRCA</span>
-                  <span class="tag">Signal Processing</span>
-                  <span class="tag">Python</span>
-                  <span class="tag">BCI</span>
-                </div>
-                <ul>
-                  <li>Design a signal processing, machine learning, and neuroscience curriculum for new members as an introduction to BCI.</li>
-                  <li>Formulate a detailed project plan and provide continuous guidance for next year's neuroengineering competition team.</li>
-                  <li>Manage and guide a team of 4 technical coordinators in developing and presenting 20+ workshops and technical events.</li>
+                <ul class="bullets">
+                  <li>Redesigned workshops from lectures into a hands-on EEG classification project, raising retention from 51% to 97%.</li>
+                  <li>Restructured the intro-to-BCI curriculum (signal processing, ML, neuroscience) and led 4 coordinators running 10+ workshops.</li>
+                  <li>Scope and manage CruX's year-long competition team, guiding it toward the California Neurotechnology Conference.</li>
                 </ul>
               </div>
-
-              <div class="experience-role-block">
-                <div class="experience-role-row">
-                  <span class="experience-role">Neuroengineering Competition Team Engineer</span>
-                  <span class="experience-date">Oct 2025 – Apr 2026</span>
+              <div class="role-block">
+                <div class="entry-role-row">
+                  <span class="entry-role">Technical Coordinator</span>
+                  <span class="entry-meta">Mar 2025 – Mar 2026</span>
                 </div>
-                <div class="skills">
-                  <span class="tag">SSVEP</span>
-                  <span class="tag">EMG</span>
-                  <span class="tag">FBTRCA</span>
-                  <span class="tag">EEG</span>
-                  <span class="tag">Signal Processing</span>
-                  <span class="tag">Python</span>
-                  <span class="tag">SciPy</span>
-                  <span class="tag">NumPy</span>
-                  <span class="tag">PyLSL</span>
-                  <span class="tag">LSL</span>
-                  <span class="tag">Lab Recorder</span>
-                  <span class="tag">Real-Time Classification</span>
-                  <span class="tag">BCI</span>
-                </div>
-                <ul>
-                  <li>Designed an SSVEP+EMG neuro-piano for real-time playing, iterating prototypes to achieve 96% classification accuracy.</li>
-                  <li>Designed a full-stack pipeline including live signal processing, ML classification, and an intuitive GUI.</li>
-                  <li>Won first place at the California Neurotechnology Conference against other schools, including Berkeley, USC, and UCSD.</li>
-                </ul>
-              </div>
-
-              <div class="experience-role-block">
-                <div class="experience-role-row">
-                  <span class="experience-role">Technical Coordinator</span>
-                  <span class="experience-date">Mar 2025 – Mar 2026</span>
-                </div>
-                <ul>
-                  <li>Revamped 20+ technical workshops for new CruX members, increasing new member retention by 60%.</li>
+                <ul class="bullets">
                   <li>Advised existing BCI teams and onboarded new teams across software, signal processing, and project workflow.</li>
                 </ul>
               </div>
             </div>
 
-            <div class="experience" id="samueli">
-              <div class="experience-header">
-                <span class="experience-org">Samueli School of Engineering</span>
-                <span class="experience-location">Los Angeles, CA</span>
+            <div class="card entry" id="crux-competition">
+              <div class="entry-head">
+                <span class="entry-org">CruX Competition Team</span>
+                <span class="entry-meta">Los Angeles, CA</span>
               </div>
-              <div class="experience-role-row">
-                <span class="experience-role">Engineering Ambassador</span>
-                <span class="experience-date">May 2025 – Present</span>
+              <div class="entry-role-row">
+                <span class="entry-role">Neuro-Piano BCI Engineer: 1st Place, California Neurotechnology Conference</span>
+                <span class="entry-meta">Oct 2025 – Apr 2026</span>
               </div>
-              <ul>
-                <li>Lead 5+ tours/quarter and present engineering programs to prospective students, providing insights and live Q&amp;A.</li>
+              <ul class="bullets">
+                <li>Co-trained a filter-bank TRCA decoder on team-collected EEG, iterating to reach 96% SSVEP classification accuracy.</li>
+                <li>Co-designed the full-stack real-time pipeline: LSL streaming of EEG/EMG, online decoding, and a GUI for playing notes.</li>
+                <li>Independently built a webcam-only alternative (MediaPipe) that cut response time by ~1 s and removed EEG hardware cost.</li>
+              </ul>
+              <p class="links entry-links"><a href="https://github.com/RyanDewey/EEGPiano" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            </div>
+
+            <div class="card entry" id="bmes">
+              <div class="entry-head">
+                <span class="entry-org">Biomedical Engineering Society</span>
+                <span class="entry-meta">Los Angeles, CA</span>
+              </div>
+              <div class="entry-role-row">
+                <span class="entry-role">Design Team Engineer: sensor-integrated assistive knee brace</span>
+                <span class="entry-meta">Oct 2025 – Jun 2026</span>
+              </div>
+              <ul class="bullets">
+                <li>Classified knee-brace exercise form with an MLP head on NormWear foundation-model embeddings (0.714 AUROC).</li>
+              </ul>
+              <p class="links entry-links"><a href="https://docs.google.com/presentation/d/1EMA2aZTTubBOcs6gnnn3CDi7clCpgQOrrcX-HuNCAXw/edit" target="_blank" rel="noopener noreferrer">Overview (slides)</a></p>
+            </div>
+
+            <div class="card entry" id="be-175">
+              <div class="entry-head">
+                <span class="entry-org">BE 175 Final Project Team</span>
+                <span class="entry-meta">Los Angeles, CA</span>
+              </div>
+              <div class="entry-role-row">
+                <span class="entry-role">EEG Seizure Detection</span>
+                <span class="entry-meta">Apr 2025 – Jun 2025</span>
+              </div>
+              <ul class="bullets">
+                <li>Reimplemented Himalyan &amp; Gupta's (2024) DWT + SVM seizure-detection pipeline on the Bonn EEG dataset, then replaced wavelet features with PCA on raw signals, matching or exceeding our DWT baseline (96% accuracy, F1 0.90).</li>
+              </ul>
+              <p class="links entry-links"><a href="assets/SVM_Seizure_Detection.pdf" target="_blank" rel="noopener noreferrer">Documentation (PDF)</a></p>
+            </div>
+
+            <div class="card entry" id="samueli">
+              <div class="entry-head">
+                <span class="entry-org">Samueli School of Engineering</span>
+                <span class="entry-meta">Los Angeles, CA</span>
+              </div>
+              <div class="entry-role-row">
+                <span class="entry-role">Engineering Ambassador</span>
+                <span class="entry-meta">Apr 2025 – Present</span>
+              </div>
+              <ul class="bullets">
+                <li>Lead 5+ tours/quarter and present engineering programs to prospective students, providing insights and fielding live Q&amp;A.</li>
                 <li>Support admissions and recruiting events as a representative of the engineering student body.</li>
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
 
-          </section>
+      <!-- ── Contact ── -->
+      <section class="section site-end" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 class="section-title" id="contact-title">Contact</h2>
+          <div class="card">
+            <ul class="contact-list">
+              <li><span class="contact-label">Email</span><a href="mailto:ymkiami@g.ucla.edu">ymkiami@g.ucla.edu</a></li>
+              <li><span class="contact-label">GitHub</span><a href="https://github.com/yut-mk" target="_blank" rel="noopener noreferrer">github.com/yut-mk</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-
-        </div><!-- /#tab-resume -->
-
-      </div>
-    </div>
-
-    <!-- Lightbox (must be in DOM before script runs) -->
-    <div id="lightbox" class="lightbox">
-      <button id="lightbox-close" class="lightbox-close">&times;</button>
-      <img id="lightbox-img" src="" alt="" />
-    </div>
+    </main>
 
     <script>
-      // --- Tab state ---
-      let activeTabName = 'portfolio';
-
-      // --- Active nav highlighting on scroll ---
-      function getScrollTargets() {
-        const activeTab = document.getElementById('tab-' + activeTabName);
-        return [
-          document.getElementById('about'),
-          ...activeTab.querySelectorAll('section[id]'),
-          ...activeTab.querySelectorAll('.project[id]'),
-          ...activeTab.querySelectorAll('.experience[id]'),
-        ].filter(Boolean).sort((a, b) => a.offsetTop - b.offsetTop);
-      }
+      // --- Top bar: highlight the section being read ---
+      // The active section is the last one whose top has passed a line just
+      // under the bar, measured live with getBoundingClientRect (so it is right
+      // for any element, including ones reached by an anchor jump).
+      const navLinks = [...document.querySelectorAll('.topnav a')];
+      const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+      const topbar = document.querySelector('.topbar');
 
       function updateActiveNav() {
-        const scrollPos = window.scrollY + window.innerHeight * 0.28;
-        const targets = getScrollTargets();
-        let current = targets[0];
-        targets.forEach(el => { if (el.offsetTop <= scrollPos) current = el; });
-
-        const activeNav = document.querySelector('.sidebar-nav.active');
-        if (!activeNav) return;
-        activeNav.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
-
-        if (current) {
-          const activeLink = activeNav.querySelector(`.toc-link[href="#${current.id}"]`);
-          if (activeLink) {
-            activeLink.classList.add('active');
-            if (current.classList.contains('project')) {
-              activeNav.querySelector('.toc-link[href="#projects"]')?.classList.add('active');
-            }
-            if (current.classList.contains('experience')) {
-              const expSection = document.getElementById('professional-experience');
-              const leadSection = document.getElementById('leadership');
-              if (expSection?.contains(current))
-                activeNav.querySelector('.toc-link[href="#professional-experience"]')?.classList.add('active');
-              if (leadSection?.contains(current))
-                activeNav.querySelector('.toc-link[href="#leadership"]')?.classList.add('active');
-            }
-          }
-        }
-      }
-
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-
-      // --- Section fade-in ---
-      const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); }
-        });
-      }, { threshold: 0.08 });
-
-      function initSectionAnimations(container) {
-        container.querySelectorAll('section').forEach(el => {
-          if (!el.classList.contains('will-animate') && el.getBoundingClientRect().top > window.innerHeight) {
-            el.classList.add('will-animate');
-            fadeObserver.observe(el);
-          }
+        const line = topbar.offsetHeight + 48;
+        let current = -1;
+        navSections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
+        // At the very bottom, the last section is the one being read
+        const doc = document.documentElement;
+        if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) current = navSections.length - 1;
+        navLinks.forEach((a, i) => {
+          if (i === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
         });
       }
-
-      // Init portfolio tab sections (starts active)
-      const aboutSection = document.getElementById('about');
-      if (aboutSection.getBoundingClientRect().top > window.innerHeight) {
-        aboutSection.classList.add('will-animate');
-        fadeObserver.observe(aboutSection);
-      }
-      initSectionAnimations(document.getElementById('tab-portfolio'));
-
-      // --- Tab switching ---
-      let resumeTabInited = false;
-
-      function activateTab(tabName) {
-        if (tabName === activeTabName) return;
-
-        const oldTab = document.getElementById('tab-' + activeTabName);
-        const newTab = document.getElementById('tab-' + tabName);
-        const oldNav = document.getElementById('nav-' + activeTabName);
-        const newNav = document.getElementById('nav-' + tabName);
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.tab === tabName);
-        });
-
-        // Crossfade sidebar nav
-        oldNav.classList.remove('active');
-        oldNav.classList.add('inactive');
-        newNav.classList.remove('inactive');
-        newNav.classList.add('active');
-
-        // Switch tab content
-        oldTab.classList.remove('active');
-        newTab.classList.add('active');
-        activeTabName = tabName;
-
-        // Init resume tab animations on first show (needs two rAF to get real layout)
-        if (tabName === 'resume' && !resumeTabInited) {
-          resumeTabInited = true;
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            initSectionAnimations(newTab);
-          }));
-        }
-
-        updateActiveNav();
-      }
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
-      });
-
+      let navTick = 0;
+      window.addEventListener('scroll', () => {
+        if (navTick) return;
+        navTick = requestAnimationFrame(() => { navTick = 0; updateActiveNav(); });
+      }, { passive: true });
+      window.addEventListener('resize', updateActiveNav);
+      window.addEventListener('hashchange', updateActiveNav);
       updateActiveNav();
 
-      // --- Fade-in for sections already in DOM (run after tab setup) ---
-      document.querySelectorAll('section.will-animate').forEach(el => fadeObserver.observe(el));
-
-      // --- Collapsible project groups ---
-      document.querySelectorAll('.group-toggle').forEach(btn => {
+      // --- Demo video: poster plus a play button; native controls once playing ---
+      document.querySelectorAll('.video-frame').forEach(frame => {
+        const video = frame.querySelector('video');
+        const btn = frame.querySelector('.play-btn');
         btn.addEventListener('click', () => {
-          const group = btn.closest('.project-group');
-          const expanded = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', !expanded);
-          group.classList.toggle('collapsed', expanded);
+          frame.classList.add('playing');
+          video.controls = true;
+          video.play().catch(() => {});
+          video.focus();
         });
       });
 
-      // --- Image wrappers + lightbox ---
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-
-      document.querySelectorAll('.project img').forEach(img => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'img-wrapper';
-        img.parentNode.insertBefore(wrapper, img);
-        wrapper.appendChild(img);
-        const overlay = document.createElement('div');
-        overlay.className = 'img-overlay';
-        overlay.innerHTML = '<span>Show full image</span>';
-        wrapper.appendChild(overlay);
-        wrapper.addEventListener('click', () => {
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
-          lightbox.classList.add('open');
-        });
-      });
-
-      document.getElementById('lightbox-close').addEventListener('click', () => {
-        lightbox.classList.remove('open');
-      });
-      lightbox.addEventListener('click', e => {
-        if (e.target === lightbox) lightbox.classList.remove('open');
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') lightbox.classList.remove('open');
-      });
-
-      // --- Galton Board + Ball Pit (full-page background) ---
-      const bgCanvas = document.getElementById('bg-canvas');
-      const bgCtx    = bgCanvas.getContext('2d');
-
+      // --- Galton board (full-page ambient background) ---
+      // Flat, quiet, physically simulated. Fixed 240 Hz physics with interpolated
+      // rendering; the bell curve comes only from the balls stacking up.
       const GB = {
-        BALL_R: 3.0, PEG_R: 3.0,
-        GRAVITY: 0.15, SPAWN_EVERY: 23, MAX_ACTIVE: 88,
-        BALL_COLOR: '#3060C0', PEG_COLOR: '#9AAAB8', LANE_COLOR: '#9AAAB8',
-        PIT_H: 180, PIT_BALLS: 120, GATE_W: 16,
+        dt: 1 / 240,
+        ballR: 3, pegR: 2,                 // 6px balls, 4px pegs
+        hGap: 20, vGap: 60,                // peg lattice pitch
+        minMargin: 24, minMarginMobile: 10,
+        funnelHalfMax: 110, neckLen: 48,
+        binH: 280, binHMobile: 220, colPitch: 6.2,
+        g: 900, dragX: 4, dragY: 1.2,      // gravity + slight air damping (more across: small, crisp deflections)
+        ePeg: 0.05, eWall: 0.1, eBall: 0.15, friction: 0.8, rollVn: 25, jitter: 8,
+        wallDrag: 1.5, steerK: 900, steerD: 45, iters: 3,
+        spawnVy: 40, feedRatio: 0.6, maxTransit: 12,
+        flow: 6, flowMobile: 3,            // balls per second through the gate
+        spreadA: 11, spreadK: 2.6,         // measured live spread: sigma = spreadA * sqrt(rows)
+        drainStart: 0.8, drainFull: 0.92, drainGain: 1.25,
       };
 
-      let gbPegs = [], gbBalls = [], gbCols = {}, gbFrame = 0, gbStopped = false;
-      let gbROWS, gbHGap, gbVGap, gbTopY, gbLaneTopY, gbLaneStartX, gbNumBins, gbSlotHeight, gbCenterX;
-      let gbPitBalls = [], gbPitTopY = 0, gbPitBottomY = 0, gbPitLeftX = 0, gbPitRightX = 0;
-      let gbPitNxL = 0, gbPitNyL = 0, gbPitNxR = 0, gbPitNyR = 0;
+      // Board geometry from page measurements (CSS px, page coordinates).
+      // m: { W, slotTop, slotH, naturalH, mobile }. The funnel starts in the
+      // hero's reserved slot, below the hero text.
+      function gbMakeGeom(m, C) {
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const R = C.ballR, hGap = C.hGap, vGap = C.vGap;
+        const contentW = m.W, cx = m.W / 2;
+        let nCols = Math.floor((contentW - 2 * (m.mobile ? C.minMarginMobile : C.minMargin)) / hGap);
+        if (nCols % 2) nCols--;
+        const halfW = nCols * hGap / 2;
+        const gateHalf = R + 0.5;
 
-      function gbSetup() {
-        gbPegs = []; gbBalls = []; gbCols = {}; gbPitBalls = [];
-        gbStopped = false; gbFrame = 0;
-        const W = bgCanvas.width, H = bgCanvas.height;
-
-        // Pit sits just below the hero banner
-        const heroEl = document.querySelector('.hero');
-        gbPitTopY    = heroEl
-          ? Math.round(heroEl.getBoundingClientRect().bottom + window.scrollY + 15)
-          : 300;
-        gbPitBottomY = gbPitTopY + GB.PIT_H;
-
-        // Galton board first peg is below the pit
-        gbTopY = gbPitBottomY + 40;
-
-        // Slot area = 20% extension at bottom
-        gbSlotHeight = Math.round(H * 0.2);
-        gbLaneTopY   = H - gbSlotHeight;
-
-        // Center on the content area (right of 230px sidebar)
-        const SIDEBAR = 230;
-        const contentW  = W - SIDEBAR;
-        const cx        = SIDEBAR + contentW / 2;
-        gbCenterX       = cx;
-
-        gbROWS   = Math.max(14, Math.min(40, Math.round(contentW / 38)));
-        gbHGap   = contentW / (gbROWS + 1);
-        const boardH = gbLaneTopY - gbTopY;
-        const pegROWS = gbROWS * 2;
-        gbVGap   = boardH / Math.max(1, pegROWS - 1);
-
-        // Full-width staggered pegs, anchored so gbCenterX falls on a peg every even row
-        const evenAnchor = gbCenterX % gbHGap;
-        for (let r = 0; r < pegROWS; r++) {
-          const anchor = (r % 2 === 0) ? evenAnchor : evenAnchor + gbHGap / 2;
-          const start  = anchor - Math.ceil(anchor / gbHGap) * gbHGap;
-          for (let px = start; px <= W; px += gbHGap)
-            gbPegs.push({ x: px, y: gbTopY + r * gbVGap });
+        // Rows: page-long, but never more than the width can hold as a full bell
+        // (spread grows with sqrt(rows), so a narrow screen gets a shorter board)
+        const maxRows = Math.floor(Math.pow(halfW / (C.spreadK * C.spreadA), 2));
+        const binTarget = m.naturalH + vGap;
+        const spawnRoom = 4 * R;
+        let funnelH = clamp(m.slotH - C.neckLen - 24 - spawnRoom, 40, (C.funnelHalfMax - gateHalf) * 1.6);
+        let halfTop = funnelH / 1.6 + gateHalf;
+        let pitTop = m.slotTop + spawnRoom;
+        let rowY0 = pitTop + funnelH + C.neckLen + 24;
+        const avail = Math.floor((binTarget - rowY0) / vGap);
+        let nRows = Math.max(6, Math.min(avail, maxRows));
+        let fromHero = m.slotH > 0;
+        if (!fromHero || nRows < avail) {
+          // Shorter board, anchored to the bins at the bottom of the page
+          fromHero = false;
+          halfTop = clamp(halfW * 0.3, 26, C.funnelHalfMax);
+          funnelH = (halfTop - gateHalf) * 1.6;
+          rowY0 = binTarget - nRows * vGap;
+          pitTop = rowY0 - 24 - C.neckLen - funnelH;
         }
-
-        gbNumBins    = Math.ceil(W / gbHGap) + 1;
-        gbLaneStartX = 0;
-        gbPitLeftX   = cx - ((gbROWS + 1) / 2) * gbHGap;
-        gbPitRightX  = cx + ((gbROWS + 1) / 2) * gbHGap;
-
-        // Inward unit normals for the two slanted funnel walls
-        const gH = GB.GATE_W / 2;
-        const dxL = gbCenterX - gH - gbPitLeftX,  dyL = gbPitBottomY - gbPitTopY;
-        const lenL = Math.sqrt(dxL*dxL + dyL*dyL);
-        gbPitNxL =  dyL / lenL;
-        gbPitNyL = -dxL / lenL;
-
-        const dxR = gbCenterX + gH - gbPitRightX,  dyR = gbPitBottomY - gbPitTopY;
-        const lenR = Math.sqrt(dxR*dxR + dyR*dyR);
-        gbPitNxR = -dyR / lenR;
-        gbPitNyR =  dxR / lenR;
-      }
-
-      const gbBinCX = bin => gbLaneStartX + (bin + 0.5) * gbHGap;
-      const gbNearestBin = x =>
-        Math.max(0, Math.min(gbNumBins - 1, Math.round((x - gbLaneStartX) / gbHGap - 0.5)));
-
-      function gbSettle(ball) {
-        const bin   = gbNearestBin(ball.x);
-        const h     = gbCols[bin] || 0;
-        ball.x      = gbBinCX(bin);
-        ball.y      = bgCanvas.height - GB.BALL_R - 4 - h * GB.BALL_R * 2.2;
-        ball.bin    = bin;
-        gbCols[bin] = h + 1;
-        ball.settled = true; ball.vx = 0; ball.vy = 0;
-      }
-
-      function gbMoveBall(b) {
-        b.vy += GB.GRAVITY; b.vx *= 0.988;
-        b.x  += b.vx;      b.y  += b.vy;
-
-        for (const p of gbPegs) {
-          const dx = b.x - p.x, dy = b.y - p.y, d2 = dx*dx + dy*dy;
-          const minD = GB.PEG_R + GB.BALL_R;
-          if (d2 < minD*minD && d2 > 0) {
-            const d = Math.sqrt(d2), nx = dx/d, ny = dy/d, dot = b.vx*nx + b.vy*ny;
-            b.vx = (b.vx - 2*dot*nx)*0.25 + (Math.random()-0.5)*1.6;
-            b.vy = Math.max(0.8, Math.abs(b.vy - 2*dot*ny)*0.25 + 0.8);
-            b.x  = p.x + nx*(minD+0.5); b.y = p.y + ny*(minD+0.5);
-          }
-        }
-
-        if (b.x < GB.BALL_R)               { b.x = GB.BALL_R;               b.vx =  Math.abs(b.vx)*0.4; }
-        if (b.x > bgCanvas.width-GB.BALL_R) { b.x = bgCanvas.width-GB.BALL_R; b.vx = -Math.abs(b.vx)*0.4; }
-
-        if (b.y > gbLaneTopY) {
-          const bin = gbNearestBin(b.x);
-          b.vx += (gbBinCX(bin) - b.x) * 0.12;
-          b.vx *= 0.78;
-          const ll = gbLaneStartX + GB.BALL_R, lr = gbLaneStartX + gbNumBins*gbHGap - GB.BALL_R;
-          if (b.x < ll) { b.x = ll; b.vx =  Math.abs(b.vx)*0.3; }
-          if (b.x > lr) { b.x = lr; b.vx = -Math.abs(b.vx)*0.3; }
-        }
-
-        const floorY = bgCanvas.height - GB.BALL_R - 4 - (gbCols[gbNearestBin(b.x)]||0)*GB.BALL_R*2.2;
-        if (b.y >= floorY) gbSettle(b);
-      }
-
-      function gbUpdate() {
-        gbFrame++;
-
-        const spawnPitBall = () => {
-          const margin = GB.BALL_R + 4;
-          gbPitBalls.push({
-            x: gbPitLeftX + margin + Math.random() * (gbPitRightX - gbPitLeftX - margin * 2),
-            y: gbPitTopY - GB.BALL_R,
-            vx: (Math.random() - 0.5) * 2, vy: 0, alpha: 0,
-            overlapStreak: 0, frozen: false, prevVx: 0, prevVy: 0, dirChange: 0,
-          });
+        const pitBottom = pitTop + funnelH, neckBottom = pitBottom + C.neckLen;
+        const binTop = rowY0 + nRows * vGap;
+        const binH = m.mobile ? C.binHMobile : C.binH, floorY = binTop + binH;
+        return {
+          W: m.W, H: Math.ceil(floorY + 24), cx, hGap, vGap, nCols, nRows, rowY0,
+          latX0: cx - halfW, latX1: cx + halfW,
+          gateHalf, halfTop, pitTop, pitBottom, neckBottom,
+          spawnY: pitTop - R, fromHero,
+          funnelCap: Math.floor(C.neckLen / (2 * R)),
+          binTop, binH, floorY, binW: hGap, nBins: nCols,
+          slots: Math.max(1, Math.floor((hGap - 1) / C.colPitch)),
+          sigma: C.spreadA * Math.sqrt(nRows),
+          flow: m.mobile ? C.flowMobile : C.flow,
         };
-        if (gbPitBalls.length < GB.PIT_BALLS && gbFrame % 2 === 0) {
-          spawnPitBall();
-        } else if (gbPitBalls.length >= GB.PIT_BALLS && gbFrame % (GB.SPAWN_EVERY / 2 | 0) === 0) {
-          spawnPitBall();
+      }
+
+      // Pure physics engine for the Galton board. Units: CSS px and seconds.
+      // G = geometry (see gbMeasure), C = tuning constants.
+      function gbCreateEngine(G, C, rand) {
+        rand = rand || Math.random;
+        const R = C.ballR, D2 = 2 * R, PR = C.pegR, HIT = R + PR;
+        const gauss = () => {
+          let u = 0; while (!u) u = rand();
+          return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
+        };
+        const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+        const moving = [];
+        const piles = [];
+        for (let i = 0; i < G.nBins; i++) piles.push({ n: 0, top: new Array(G.slots).fill(0), off: 0, poff: 0 });
+
+        // Funnel walls with inward unit normals
+        const walls = [
+          { ax: G.cx - G.halfTop, ay: G.pitTop, bx: G.cx - G.gateHalf, by: G.pitBottom },
+          { ax: G.cx + G.halfTop, ay: G.pitTop, bx: G.cx + G.gateHalf, by: G.pitBottom },
+        ];
+        for (const w of walls) {
+          const dx = w.bx - w.ax, dy = w.by - w.ay, L = Math.hypot(dx, dy);
+          let nx = -dy / L, ny = dx / L;
+          if ((G.cx - w.ax) * nx + ((G.pitTop + G.pitBottom) / 2 - w.ay) * ny < 0) { nx = -nx; ny = -ny; }
+          w.nx = nx; w.ny = ny;
         }
 
-        for (const b of gbPitBalls) {
-          const dLv = (b.x - gbPitLeftX)  * gbPitNxL + (b.y - gbPitTopY) * gbPitNyL;
-          const dRv = (b.x - gbPitRightX) * gbPitNxR + (b.y - gbPitTopY) * gbPitNyR;
-          const outsideFunnel = b.y >= gbPitTopY &&
-            (dLv < 0 || dRv < 0 || b.y > gbPitBottomY - GB.BALL_R);
-          b.alpha = outsideFunnel
-            ? Math.max(0, b.alpha - 0.2)
-            : Math.min(1, b.alpha + 0.08);
-          if (b.frozen) continue;
-          b.vy += GB.GRAVITY;
-          b.vx *= 0.96;
-          b.vy *= 0.96;
-          b.x  += b.vx;
-          b.y  += b.vy;
+        let feedT = 0, relT = 0;
+        const stats = { released: 0, settled: 0, lost: 0 };
 
-          const dL = (b.x - gbPitLeftX) * gbPitNxL + (b.y - gbPitTopY) * gbPitNyL;
-          if (dL < GB.BALL_R) {
-            b.x += gbPitNxL * (GB.BALL_R - dL);
-            b.y += gbPitNyL * (GB.BALL_R - dL);
-            const vn = b.vx * gbPitNxL + b.vy * gbPitNyL;
-            if (vn < 0) { b.vx -= vn * gbPitNxL; b.vy -= vn * gbPitNyL; }
-          }
+        const binCX = i => G.latX0 + (i + 0.5) * G.binW;
+        const slotX = (i, c) => binCX(i) + (c - (G.slots - 1) / 2) * C.colPitch;
 
-          const dR = (b.x - gbPitRightX) * gbPitNxR + (b.y - gbPitTopY) * gbPitNyR;
-          if (dR < GB.BALL_R) {
-            b.x += gbPitNxR * (GB.BALL_R - dR);
-            b.y += gbPitNyR * (GB.BALL_R - dR);
-            const vn = b.vx * gbPitNxR + b.vy * gbPitNyR;
-            if (vn < 0) { b.vx -= vn * gbPitNxR; b.vy -= vn * gbPitNyR; }
-          }
-
-          if (b.y > gbPitBottomY - GB.BALL_R) {
-            b.y = gbPitBottomY - GB.BALL_R;
-            b.vy = 0; b.vx *= 0.5;
-          }
-
-          const spd = Math.hypot(b.vx, b.vy), prevSpd = Math.hypot(b.prevVx, b.prevVy);
-          b.dirChange = (spd > 0.05 && prevSpd > 0.05)
-            ? 1 - Math.max(-1, Math.min(1, (b.vx*b.prevVx + b.vy*b.prevVy) / (spd * prevSpd)))
-            : 0;
-          b.prevVx = b.vx; b.prevVy = b.vy;
+        function spawnFunnel() {
+          const span = G.halfTop - R - 3;
+          const inner = Math.min(span * 0.4, 16);   // keep clear of the neck: roll in off a wall
+          const x = G.cx + (rand() < 0.5 ? -1 : 1) * (inner + rand() * (span - inner));
+          moving.push({ x, y: G.spawnY, px: x, py: G.spawnY, vx: 0, vy: C.spawnVy, ph: 0, bin: -1, still: 0 });
         }
 
-        const gbPitOverlapped = new Set();
-        for (let pass = 0; pass < 6; pass++) {
-          for (let i = 0; i < gbPitBalls.length; i++) {
-            for (let j = i + 1; j < gbPitBalls.length; j++) {
-              const a = gbPitBalls[i], b = gbPitBalls[j];
-              const dx = b.x - a.x, dy = b.y - a.y;
-              const d2 = dx * dx + dy * dy;
-              const minD = GB.BALL_R * 2;
-              if (d2 < minD * minD && d2 > 0.0001) {
-                const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = minD - d;
-                gbPitOverlapped.add(i); gbPitOverlapped.add(j);
-                if      (!a.frozen && !b.frozen) { a.x -= nx*ov*0.5; a.y -= ny*ov*0.5; b.x += nx*ov*0.5; b.y += ny*ov*0.5; }
-                else if (!a.frozen)              { a.x -= nx*ov;     a.y -= ny*ov; }
-                else if (!b.frozen)              { b.x += nx*ov;     b.y += ny*ov; }
+        function dropDirect() {
+          const x = G.cx + gauss() * 0.3, y = G.neckBottom - R;
+          moving.push({ x, y, px: x, py: y, vx: 0, vy: 0, ph: 1, bin: -1, still: 0 });
+          stats.released++;
+        }
+
+        function collidePoint(b, qx, qy, rad, e) {
+          let dx = b.x - qx, dy = b.y - qy;
+          const d2 = dx * dx + dy * dy, min = R + rad;
+          if (d2 >= min * min) return false;
+          let d = Math.sqrt(d2);
+          if (d < 1e-6) { dx = rand() < 0.5 ? -1e-3 : 1e-3; dy = -1; d = Math.hypot(dx, dy); }
+          const nx = dx / d, ny = dy / d, pen = min - d;
+          b.x += nx * pen; b.y += ny * pen;
+          const vn = b.vx * nx + b.vy * ny;
+          if (vn < 0) {
+            // normal: low-bounce; tangent: slight friction plus a tiny symmetric jitter
+            const tx = -ny, ty = nx;
+            const impact = -vn > C.rollVn;   // real impact vs. resting/rolling contact
+            let vt = (b.vx * tx + b.vy * ty) * (impact ? 1 - C.friction : 1) + (impact ? gauss() * C.jitter : 0);
+            const vnn = -vn * e;
+            b.vx = vnn * nx + vt * tx; b.vy = vnn * ny + vt * ty;
+          }
+          return true;
+        }
+
+        function constrain(b) {
+          if (b.ph === 0) {
+            if (b.y < G.pitBottom) {
+              if (b.y > G.pitTop - D2) {
+                for (const w of walls) {
+                  const s = (b.x - w.ax) * w.nx + (b.y - w.ay) * w.ny;
+                  if (s < R) {
+                    const p = R - s; b.x += w.nx * p; b.y += w.ny * p;
+                    const vn = b.vx * w.nx + b.vy * w.ny;
+                    if (vn < 0) { b.vx -= (1 + C.eWall) * vn * w.nx; b.vy -= (1 + C.eWall) * vn * w.ny; }
+                    // sliding friction along the funnel wall
+                    const tx = -w.ny, ty = w.nx, vt = b.vx * tx + b.vy * ty, k = Math.exp(-C.wallDrag * C.dt) - 1;
+                    b.vx += vt * k * tx; b.vy += vt * k * ty;
+                  }
+                }
+              }
+            } else {
+              const lim = G.gateHalf - R;
+              if (b.x < G.cx - lim) { b.x = G.cx - lim; if (b.vx < 0) b.vx = 0; }
+              if (b.x > G.cx + lim) { b.x = G.cx + lim; if (b.vx > 0) b.vx = 0; }
+            }
+            if (b.y > G.neckBottom - R) { b.y = G.neckBottom - R; if (b.vy > 0) b.vy = 0; b.vx *= 0.5; }
+            return;
+          }
+          if (b.bin < 0) {
+            // peg lattice
+            const r = Math.round((b.y - G.rowY0) / G.vGap);
+            if (r >= 0 && r < G.nRows) {
+              const py = G.rowY0 + r * G.vGap;
+              if (Math.abs(b.y - py) < HIT) {
+                const odd = r & 1, x0 = G.latX0 + (odd ? G.hGap / 2 : 0), kmax = odd ? G.nCols - 1 : G.nCols;
+                const k = Math.round((b.x - x0) / G.hGap);
+                for (let kk = k - 1; kk <= k + 1; kk++) {
+                  if (kk < 0 || kk > kmax) continue;
+                  collidePoint(b, x0 + kk * G.hGap, py, PR, C.ePeg);
+                }
+              }
+            }
+            // divider tips
+            if (Math.abs(b.y - G.binTop) < R + 1) {
+              const j = Math.round((b.x - G.latX0) / G.binW);
+              if (j >= 0 && j <= G.nBins) collidePoint(b, G.latX0 + j * G.binW, G.binTop, 0.5, C.ePeg);
+            }
+            const lo = G.latX0 + R, hi = G.latX1 - R;
+            if (b.x < lo) { b.x = lo; if (b.vx < 0) b.vx = -b.vx * C.ePeg; }
+            if (b.x > hi) { b.x = hi; if (b.vx > 0) b.vx = -b.vx * C.ePeg; }
+            if (b.y > G.binTop) b.bin = Math.max(0, Math.min(G.nBins - 1, Math.floor((b.x - G.latX0) / G.binW)));
+          }
+          if (b.bin >= 0) {
+            const lo = G.latX0 + b.bin * G.binW + 0.5 + R, hi = lo + G.binW - 1 - D2;
+            if (b.x < lo) { b.x = lo; if (b.vx < 0) b.vx = 0; }
+            if (b.x > hi) { b.x = hi; if (b.vx > 0) b.vx = 0; }
+          }
+        }
+
+        function pairs() {
+          // sweep on y (insertion sort: the list stays nearly sorted step to step)
+          for (let i = 1; i < moving.length; i++) {
+            const b = moving[i]; let j = i - 1;
+            while (j >= 0 && moving[j].y > b.y) { moving[j + 1] = moving[j]; j--; }
+            moving[j + 1] = b;
+          }
+          const n = moving.length, e = C.eBall;
+          for (let i = 0; i < n; i++) {
+            const a = moving[i];
+            for (let j = i + 1; j < n; j++) {
+              const b = moving[j];
+              let dy = b.y - a.y; if (dy > D2) break;
+              let dx = b.x - a.x; if (dx > D2 || dx < -D2) continue;
+              const d2 = dx * dx + dy * dy; if (d2 >= D2 * D2) continue;
+              let d = Math.sqrt(d2);
+              if (d < 1e-6) { dx = 0; dy = 1; d = 1; }
+              const nx = dx / d, ny = dy / d, h = (D2 - d) / 2;
+              a.x -= nx * h; a.y -= ny * h; b.x += nx * h; b.y += ny * h;
+              const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+              if (vn < 0) {
+                const imp = -(1 + e) * vn / 2;
+                a.vx -= imp * nx; a.vy -= imp * ny; b.vx += imp * nx; b.vy += imp * ny;
               }
             }
           }
         }
 
-        for (let i = 0; i < gbPitBalls.length; i++) {
-          const b = gbPitBalls[i];
-          if (gbPitOverlapped.has(i)) {
-            b.overlapStreak++;
-            if (b.overlapStreak >= 200 && b.dirChange >= 0.3) { b.frozen = true; b.vx = 0; b.vy = 0; }
-          } else {
-            b.overlapStreak = 0;
-            b.frozen = false;
+        function step(dt, ambient) {
+          for (const b of moving) { b.px = b.x; b.py = b.y; }
+          for (const p of piles) p.poff = p.off;
+
+          if (ambient) {
+            let queued = 0, transit = 0;
+            for (const b of moving) if (b.ph === 0) { if (b.y > G.pitBottom) queued++; else transit++; }
+            feedT -= dt;
+            if (feedT <= 0 && queued + transit < G.funnelCap && transit < C.maxTransit) {
+              spawnFunnel();
+              feedT = (0.7 + 0.6 * rand()) * C.feedRatio / G.flow;
+            }
+            relT -= dt;
+            if (relT <= 0) {
+              let bottom = null;
+              for (const b of moving)
+                if (b.ph === 0 && b.y > G.neckBottom - R - 0.75 && (!bottom || b.y > bottom.y)) bottom = b;
+              if (bottom) {
+                bottom.ph = 1; stats.released++;
+                relT = (0.75 + 0.5 * rand()) / G.flow;
+              }
+            }
           }
-        }
 
-        if (!gbStopped && gbFrame % GB.SPAWN_EVERY === 0 &&
-            gbBalls.filter(b => !b.settled).length < GB.MAX_ACTIVE) {
-          gbBalls.push({
-            x: gbCenterX + (Math.random() - 0.5) * 4,
-            y: gbTopY - 30, vx: 0, vy: 1.3,
-            settled: false, alpha: 0, age: 0,
-          });
-        }
-
-        for (const b of gbBalls) {
-          b.age++;
-          if (b.settled) { b.alpha = Math.min(1, b.alpha + 0.012); continue; }
-          b.alpha = Math.min(1, b.alpha + 0.08);
-          gbMoveBall(b);
-        }
-
-        if (!gbStopped) {
-          const maxStack = gbSlotHeight - GB.BALL_R * 3;
-          for (const cnt of Object.values(gbCols)) {
-            if (cnt * GB.BALL_R * 2.2 >= maxStack) { gbStopped = true; break; }
+          const dx = Math.exp(-C.dragX * dt), dy = Math.exp(-C.dragY * dt);
+          for (const b of moving) {
+            b.vy += C.g * dt;
+            if (b.bin >= 0) {
+              const p = piles[b.bin];
+              let best = 0, bd = Infinity;
+              for (let c = 0; c < G.slots; c++) {
+                if (p.top[c]) continue;
+                const dd = Math.abs(slotX(b.bin, c) - b.x);
+                if (dd < bd) { bd = dd; best = c; }
+              }
+              b.tc = best;
+              b.vx += ((slotX(b.bin, best) - b.x) * C.steerK - b.vx * C.steerD) * dt;
+            }
+            b.vx *= dx; b.vy *= dy;
+            b.x += b.vx * dt; b.y += b.vy * dt;
           }
+
+          for (const b of moving) constrain(b);
+          for (let it = 0; it < C.iters; it++) {
+            pairs();
+            for (const b of moving) constrain(b);
+          }
+
+          // land in bins; un-stick
+          for (let i = moving.length - 1; i >= 0; i--) {
+            const b = moving[i];
+            if (b.y > G.floorY + 40) { moving.splice(i, 1); stats.lost++; continue; }
+            if (b.bin >= 0) {
+              const p = piles[b.bin];
+              const L = Math.floor(p.n / G.slots);
+              const sy = G.floorY - R - L * D2 + p.off;
+              if (b.y >= sy) {
+                p.top[b.tc] = 1; p.n++;
+                if (p.n % G.slots === 0) p.top.fill(0);
+                moving.splice(i, 1); stats.settled++;
+                continue;
+              }
+            }
+            if (b.ph === 0 && b.y < G.pitBottom && b.y > G.pitTop) {
+              // a jostle breaks the rare two-ball wedge in the funnel throat
+              b.still = (b.vx * b.vx + b.vy * b.vy < 25) ? b.still + dt : 0;
+              if (b.still > 0.25) { b.vy = -35; b.vx = (b.x < G.cx ? -1 : 1) * 25; b.still = 0; }
+            }
+            if (b.ph === 1 && b.bin < 0) {
+              b.still = (b.vx * b.vx + b.vy * b.vy < 100) ? b.still + dt : 0;
+              if (b.still > 0.4) { b.vx += (rand() < 0.5 ? -1 : 1) * 15; b.still = 0; }
+            }
+          }
+
+          // proportional drain through the floor once the tallest stack nears the top
+          if (!ambient) return 0;
+          let maxN = 0, N = 0;
+          for (const p of piles) { N += p.n; if (p.n > maxN) maxN = p.n; }
+          const f = Math.ceil(maxN / G.slots) * D2 / G.binH;
+          const act = smooth(C.drainStart, C.drainFull, f);
+          if (act > 0 && N > 0) {
+            const k = act * C.drainGain * G.flow * D2 / (G.slots * N);
+            for (const p of piles) {
+              if (!p.n) continue;
+              p.off += k * p.n * dt;
+              while (p.off >= D2) {
+                if (p.n > G.slots) p.n -= G.slots; else { p.n = 0; p.top.fill(0); }
+                p.off -= D2; p.poff -= D2;
+              }
+              if (!p.n) { p.off = 0; p.poff = 0; }
+            }
+          }
+          return f;
         }
 
-        if (gbStopped && !gbBalls.some(b => !b.settled)) return false;
-        return true;
+        // Reduced motion: a finished, still pile. Positions are drawn from the
+        // normal distribution this exact geometry produces when run live
+        // (sigma = spreadA * sqrt(rows), calibrated offline from the engine).
+        function fillStatic(targetFrac) {
+          const cap = Math.floor(targetFrac * G.binH / D2) * G.slots;
+          for (let guard = 0; guard < 200000; guard++) {
+            let x = G.cx + gauss() * G.sigma;
+            const w = G.latX1 - G.latX0;
+            while (x < G.latX0 || x > G.latX1) x = x < G.latX0 ? 2 * G.latX0 - x : 2 * G.latX1 - x;
+            const bin = Math.min(G.nBins - 1, Math.floor((x - G.latX0) / G.binW));
+            const p = piles[bin];
+            if (p.n >= cap) break;
+            p.n++;
+          }
+          for (const p of piles) { p.top.fill(0); const r = p.n % G.slots; for (let c = 0; c < r; c++) p.top[(c + (G.slots >> 1)) % G.slots] = 1; }
+        }
+
+        return { G, C, moving, piles, step, fillStatic, dropDirect, slotX, binCX, walls, stats };
       }
 
-      function gbDraw() {
-        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-        const gateHalf = GB.GATE_W / 2;
+      const bgCanvas = document.getElementById('bg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let gbEngine = null, gbDpr = 1, gbColors = null, gbRaf = 0, gbLast = null, gbAcc = 0, gbWidth = 0;
 
-        bgCtx.strokeStyle = GB.LANE_COLOR;
-        bgCtx.lineWidth = 1.5;
-        bgCtx.globalAlpha = 1.0;
-        bgCtx.beginPath();
-        bgCtx.moveTo(gbPitLeftX,  gbPitTopY);
-        bgCtx.lineTo(gbCenterX - gateHalf, gbPitBottomY);
-        bgCtx.moveTo(gbPitRightX, gbPitTopY);
-        bgCtx.lineTo(gbCenterX + gateHalf, gbPitBottomY);
-        bgCtx.stroke();
-
-        bgCtx.beginPath();
-        bgCtx.moveTo(gbCenterX - gateHalf, gbPitBottomY);
-        bgCtx.lineTo(gbCenterX - gateHalf, gbTopY);
-        bgCtx.moveTo(gbCenterX + gateHalf, gbPitBottomY);
-        bgCtx.lineTo(gbCenterX + gateHalf, gbTopY);
-        bgCtx.stroke();
-
-        bgCtx.fillStyle = GB.BALL_COLOR;
-        for (const b of gbPitBalls) {
-          bgCtx.globalAlpha = b.alpha;
-          bgCtx.beginPath();
-          bgCtx.arc(b.x, b.y, GB.BALL_R, 0, Math.PI * 2);
-          bgCtx.fill();
-        }
-
-        bgCtx.strokeStyle = GB.LANE_COLOR;
-        bgCtx.lineWidth = 1.5;
-        bgCtx.globalAlpha = 1.0;
-        const laneLineTopY = gbLaneTopY + 18;
-        for (let i = 1; i <= gbNumBins; i++) {
-          const wx = gbLaneStartX + i * gbHGap;
-          bgCtx.beginPath();
-          bgCtx.moveTo(wx, laneLineTopY);
-          bgCtx.lineTo(wx, bgCanvas.height);
-          bgCtx.stroke();
-        }
-
-        bgCtx.fillStyle = GB.PEG_COLOR;
-        bgCtx.globalAlpha = 1.0;
-        for (const p of gbPegs) {
-          bgCtx.beginPath();
-          bgCtx.arc(p.x, p.y, GB.PEG_R, 0, Math.PI*2);
-          bgCtx.fill();
-        }
-
-        bgCtx.fillStyle = GB.BALL_COLOR;
-        for (const b of gbBalls) {
-          bgCtx.globalAlpha = b.alpha;
-          bgCtx.beginPath();
-          bgCtx.arc(b.x, b.y, GB.BALL_R, 0, Math.PI*2);
-          bgCtx.fill();
-        }
-        bgCtx.globalAlpha = 1;
+      function gbReadColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const v = (name, fb) => (cs.getPropertyValue(name).trim() || fb);
+        return { ball: v('--board-ball', '#2A5BBF'), peg: v('--board-peg', '#9DB2C0'), line: v('--board-line', '#C9D6DF') };
       }
 
-      function gbResize() {
+      function gbMeasure() {
         bgCanvas.style.display = 'none';
         document.body.style.paddingBottom = '0px';
-        document.body.offsetHeight;
-
-        const naturalH = document.documentElement.scrollHeight;
-        const ext      = Math.round(naturalH * 0.087);
-        document.body.style.paddingBottom = ext + 'px';
-
+        const slot = document.querySelector('.hero-board');
+        const r = slot.getBoundingClientRect();
+        const m = {
+          // clientWidth excludes a classic vertical scrollbar; innerWidth would
+          // make the canvas wider than the page and scroll it sideways
+          W: document.documentElement.clientWidth,
+          slotTop: r.top + window.scrollY,
+          slotH: r.height,
+          naturalH: document.documentElement.scrollHeight,
+        };
+        m.mobile = m.W <= 768;
         bgCanvas.style.display = '';
-        bgCanvas.width  = window.innerWidth;
-        bgCanvas.height = naturalH + ext;
-
-        gbSetup();
+        return m;
       }
 
-      gbResize();
-      window.addEventListener('resize', gbResize);
+      function gbBuild() {
+        const slot = document.querySelector('.hero-board');
+        let m = gbMeasure();
+        // Would the board fit starting in the hero? Work it out on paper first,
+        // so the layout only changes when the answer flips (toggling the slot
+        // on every rebuild would jolt the page under the reader).
+        const slotFull = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hero-board-h')) || 0;
+        const asIfOpen = { ...m, slotH: slotFull, naturalH: m.naturalH + slotFull - m.slotH };
+        const open = slotFull > 0 && gbMakeGeom(asIfOpen, GB).fromHero;
+        if (open === slot.classList.contains('collapsed')) {
+          // The bell can't span this page at this width: the board sits above
+          // its bins instead, and the hero gives back its reserved space
+          slot.classList.toggle('collapsed', !open);
+          m = gbMeasure();
+        }
+        const G = gbMakeGeom(m, GB);
+        gbWidth = m.W;
+        document.body.style.paddingBottom = Math.max(0, G.H - m.naturalH) + 'px';
 
-      (function gbLoop() {
-        const cont = gbUpdate();
-        gbDraw();
-        if (cont) requestAnimationFrame(gbLoop);
-      })();
+        gbColors = gbReadColors();
+        gbEngine = gbCreateEngine(G, GB);
+        gbAcc = 0; gbLast = null;
+        if (reduceMotion.matches) gbEngine.fillStatic(0.86);
+        gbSize();
+      }
+
+      // The canvas is only as big as the viewport and stays fixed; the board
+      // lives in page coordinates and each draw shows the part in view. (A
+      // page-tall canvas runs to ~50 megapixels, past GPU texture limits, and
+      // makes scrolling crawl.)
+      let gbVH = 0;
+      function gbSize() {
+        const W = document.documentElement.clientWidth, H = window.innerHeight;
+        gbDpr = Math.min(window.devicePixelRatio || 1, 2);   // crisp on retina
+        gbVH = H;
+        bgCanvas.width = Math.round(W * gbDpr);
+        bgCanvas.height = Math.round(H * gbDpr);
+        bgCanvas.style.width = W + 'px';
+        bgCanvas.style.height = H + 'px';
+        gbRender(1);
+      }
+
+      function gbRender(alpha) {
+        if (!gbEngine) return;
+        const sy = window.scrollY;
+        gbDraw(sy, sy + gbVH, alpha, reduceMotion.matches);
+      }
+
+      // Pixel-snapped coordinate for 1px vertical/horizontal lines
+      function gbSnap(v) {
+        const lw = Math.max(1, Math.round(gbDpr));
+        return (Math.round(v * gbDpr - (lw % 2) / 2) + (lw % 2) / 2) / gbDpr;
+      }
+
+      function gbDraw(y0, y1, alpha, isStatic) {
+        const E = gbEngine, G = E.G, R = GB.ballR, ctx = bgCtx;
+        // whole device pixels of scroll offset keep 1px lines crisp
+        ctx.setTransform(gbDpr, 0, 0, gbDpr, 0, -Math.round(y0 * gbDpr));
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, y0, G.W, y1 - y0); ctx.clip();
+        ctx.clearRect(0, y0, G.W, y1 - y0);
+        const vis = (a, b) => b >= y0 - 8 && a <= y1 + 8;
+
+        // Funnel, neck, bin dividers and floor: one 1px stroke
+        ctx.strokeStyle = gbColors.line;
+        ctx.lineWidth = Math.max(1, Math.round(gbDpr)) / gbDpr;
+        ctx.beginPath();
+        if (vis(G.pitTop, G.neckBottom)) {
+          for (const w of E.walls) { ctx.moveTo(w.ax, w.ay); ctx.lineTo(w.bx, w.by); }
+          const nl = gbSnap(G.cx - G.gateHalf), nr = gbSnap(G.cx + G.gateHalf);
+          ctx.moveTo(nl, G.pitBottom); ctx.lineTo(nl, G.neckBottom);
+          ctx.moveTo(nr, G.pitBottom); ctx.lineTo(nr, G.neckBottom);
+        }
+        if (vis(G.binTop, G.floorY)) {
+          for (let j = 0; j <= G.nBins; j++) {
+            const x = gbSnap(G.latX0 + j * G.binW);
+            ctx.moveTo(x, G.binTop); ctx.lineTo(x, G.floorY);
+          }
+          const fy = gbSnap(G.floorY);
+          ctx.moveTo(gbSnap(G.latX0), fy); ctx.lineTo(gbSnap(G.latX1), fy);
+        }
+        ctx.stroke();
+
+        // Pegs
+        ctx.fillStyle = gbColors.peg;
+        ctx.beginPath();
+        const r0 = Math.max(0, Math.floor((y0 - G.rowY0) / G.vGap) - 1);
+        const r1 = Math.min(G.nRows - 1, Math.ceil((y1 - G.rowY0) / G.vGap) + 1);
+        for (let r = r0; r <= r1; r++) {
+          const y = G.rowY0 + r * G.vGap, odd = r & 1;
+          const x0 = G.latX0 + (odd ? G.hGap / 2 : 0), n = odd ? G.nCols - 1 : G.nCols;
+          for (let k = 0; k <= n; k++) {
+            const x = x0 + k * G.hGap;
+            ctx.moveTo(x + GB.pegR, y); ctx.arc(x, y, GB.pegR, 0, Math.PI * 2);
+          }
+        }
+        ctx.fill();
+
+        // Balls: moving (interpolated), queued (static view), then the pile
+        ctx.fillStyle = gbColors.ball;
+        ctx.beginPath();
+        const dot = (x, y) => { ctx.moveTo(x + R, y); ctx.arc(x, y, R, 0, Math.PI * 2); };
+        for (const b of E.moving) {
+          const x = b.px + (b.x - b.px) * alpha, y = b.py + (b.y - b.py) * alpha;
+          if (y > y0 - R && y < y1 + R) dot(x, y);
+        }
+        if (isStatic && vis(G.pitBottom, G.neckBottom))
+          for (let i = 0; i < G.funnelCap; i++) dot(G.cx, G.neckBottom - R - i * 2 * R);
+        ctx.fill();
+
+        if (vis(G.binTop, G.floorY)) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(G.latX0, G.binTop - 2 * R, G.latX1 - G.latX0, G.floorY - G.binTop + 2 * R); ctx.clip();
+          ctx.beginPath();
+          for (let i = 0; i < G.nBins; i++) {
+            const p = E.piles[i];
+            if (!p.n) continue;
+            const off = p.poff + (p.off - p.poff) * alpha;
+            const full = Math.floor(p.n / G.slots);
+            for (let L = 0; L <= full; L++) {
+              const y = G.floorY - R - L * 2 * R + off;
+              if (y < y0 - R || y > y1 + R) continue;
+              for (let c = 0; c < G.slots; c++)
+                if (L < full || p.top[c]) dot(E.slotX(i, c), y);
+            }
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function gbFrame(t) {
+        gbRaf = requestAnimationFrame(gbFrame);
+        if (gbLast === null) gbLast = t;
+        gbAcc += Math.min(0.1, (t - gbLast) / 1000);
+        gbLast = t;
+        let n = 0;
+        while (gbAcc >= GB.dt && n++ < 48) { gbEngine.step(GB.dt, true); gbAcc -= GB.dt; }
+        if (gbAcc >= GB.dt) gbAcc = 0;
+        gbRender(gbAcc / GB.dt);
+      }
+
+      function gbStart() {
+        if (gbRaf || reduceMotion.matches || document.hidden) return;
+        gbLast = null;
+        gbRaf = requestAnimationFrame(gbFrame);
+      }
+      function gbStop() { cancelAnimationFrame(gbRaf); gbRaf = 0; }
+
+      gbBuild();
+      gbStart();
+
+      document.addEventListener('visibilitychange', () => (document.hidden ? gbStop() : gbStart()));
+      reduceMotion.addEventListener('change', () => { gbStop(); gbBuild(); gbStart(); });
+      // Rebuild only when the page width really changes: a window resize, or a
+      // classic scrollbar appearing (which fires no resize event). Height-only
+      // changes such as mobile URL-bar resizes are ignored.
+      let gbResizeT = 0;
+      new ResizeObserver(() => {
+        if (document.documentElement.clientWidth === gbWidth) return;
+        clearTimeout(gbResizeT);
+        gbResizeT = setTimeout(() => {
+          if (document.documentElement.clientWidth !== gbWidth) { gbStop(); gbBuild(); gbStart(); }
+        }, 200);
+      }).observe(document.documentElement);
+      // Height-only viewport changes (mobile URL bar): resize the canvas only
+      window.addEventListener('resize', () => {
+        if (document.documentElement.clientWidth === gbWidth && window.innerHeight !== gbVH) gbSize();
+      });
+      // While animating, every frame draws; when still (reduced motion or a
+      // hidden-then-shown tab before the next frame), redraw on scroll
+      let gbScrollTick = 0;
+      window.addEventListener('scroll', () => {
+        if (gbRaf || gbScrollTick) return;
+        gbScrollTick = requestAnimationFrame(() => { gbScrollTick = 0; gbRender(1); });
+      }, { passive: true });
+      // Late fonts and images can change the content height after first paint:
+      // rebuild so the bins stay just below the content
+      let gbMainH = document.querySelector('main').offsetHeight, gbMainT = 0;
+      new ResizeObserver(() => {
+        const h = document.querySelector('main').offsetHeight;
+        if (h === gbMainH) return;
+        gbMainH = h;
+        clearTimeout(gbMainT);
+        gbMainT = setTimeout(() => { gbStop(); gbBuild(); gbStart(); }, 150);
+      }).observe(document.querySelector('main'));
     </script>
 
   </body>
