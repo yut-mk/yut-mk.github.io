@@ -3,6 +3,9 @@
   /* Palette: neutral surfaces, one accent */
   --bg:        #FAFAF8;
   --card:      #FFFFFF;
+  /* Cards let the board show through faintly; 85% keeps gray text at
+     4.6:1 even over a ball (WCAG AA) */
+  --card-surface: rgb(255 255 255 / 0.85);
   --border:    #E3E6EA;
   --text:      #14202E;
   --text-2:    #5B6673;
@@ -206,7 +209,7 @@ main { position: relative; z-index: 1; }
 
 /* ── Cards ── */
 .card {
-  background: var(--card);
+  background: var(--card-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--s6);
